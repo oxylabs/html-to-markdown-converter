@@ -1,0 +1,24 @@
+{
+  "id": "image-element-renamed",
+  "description": "<image> is parsed as <img>",
+  "tags": [
+    "images"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

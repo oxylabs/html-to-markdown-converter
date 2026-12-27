@@ -1,0 +1,24 @@
+{
+  "id": "scoring-selects-text-block",
+  "description": "Without main or article, Readability-style scoring keeps the block of paragraphs",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

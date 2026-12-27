@@ -1,0 +1,22 @@
+{
+  "id": "adjacent-spans-merged",
+  "description": "Adjacent spans of the same style become one",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

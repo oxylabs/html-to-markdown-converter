@@ -1,0 +1,8 @@
+{
+  "warnings": [
+    {
+      "code": "depth_limit_flattened",
+      "count": 3
+    }
+  ]
+}

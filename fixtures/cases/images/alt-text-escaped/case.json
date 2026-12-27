@@ -1,0 +1,24 @@
+{
+  "id": "alt-text-escaped",
+  "description": "Alt text is plain text: whitespace collapses and Markdown characters are escaped",
+  "tags": [
+    "images"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

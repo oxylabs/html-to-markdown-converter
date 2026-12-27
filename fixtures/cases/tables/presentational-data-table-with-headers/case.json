@@ -1,0 +1,22 @@
+{
+  "id": "presentational-data-table-with-headers",
+  "description": "A table with spacing switched off but with header cells stays a data table",
+  "tags": [
+    "tables"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "signals": {
+    "verdict": "empty",
+    "refetch": true,
+    "visible_text_chars": 2,
+    "reasons": [
+      {
+        "code": "visible_text_chars",
+        "detail": "2"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

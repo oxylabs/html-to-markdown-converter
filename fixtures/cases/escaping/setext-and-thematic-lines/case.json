@@ -1,0 +1,22 @@
+{
+  "id": "setext-and-thematic-lines",
+  "description": "A line made only of -, =, * and _ (and spaces) has its first character escaped",
+  "tags": [
+    "escaping"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

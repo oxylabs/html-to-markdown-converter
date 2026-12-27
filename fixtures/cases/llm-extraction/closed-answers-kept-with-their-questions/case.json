@@ -1,0 +1,24 @@
+{
+  "id": "closed-answers-kept-with-their-questions",
+  "description": "Closed answers and tabs hidden from assistive technology stay in llm mode when a control of the page opens them, each under its question or tab name; a controlled menu, dialog and tooltip go",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

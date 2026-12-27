@@ -1,0 +1,22 @@
+{
+  "id": "backticks-inside",
+  "description": "The fence is one backtick longer than the longest run inside",
+  "tags": [
+    "code-spans"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

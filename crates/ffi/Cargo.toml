@@ -1,0 +1,23 @@
+[package]
+name = "html-to-markdown-converter-ffi"
+description = "The C interface of the converter: libhtm, with include/htm.h, for language packages that load a native library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "htm"
+# Shared and static C libraries only (no rlib) so `--profile dist` applies fat LTO.
+crate-type = ["cdylib", "staticlib"]
+doctest = false
+# Its documentation is include/htm.h; API documentation would share a path with the htm
+# command's.
+doc = false
+
+[dependencies]
+html-to-markdown-converter-ffi-core = { path = "../ffi-core" }
+
+[lints]
+workspace = true

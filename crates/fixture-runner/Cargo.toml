@@ -1,0 +1,24 @@
+[package]
+name = "fixture-runner"
+description = "Discovers and checks the language-neutral fixture cases (development only; not published)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Runs cases through the core's `convert`; used by its conformance test and by `cargo xtask`.
+convert = ["dep:html-to-markdown-converter"]
+# Generates the JSON Schema of case.json; used by `cargo xtask fixtures`.
+schema = ["dep:schemars"]
+
+[dependencies]
+html-to-markdown-converter = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+similar.workspace = true
+
+[lints]
+workspace = true

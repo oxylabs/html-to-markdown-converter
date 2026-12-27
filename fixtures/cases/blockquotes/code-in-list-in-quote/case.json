@@ -1,0 +1,22 @@
+{
+  "id": "code-in-list-in-quote",
+  "description": "A code block in a list in a quote gets both prefixes",
+  "tags": [
+    "blockquotes"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

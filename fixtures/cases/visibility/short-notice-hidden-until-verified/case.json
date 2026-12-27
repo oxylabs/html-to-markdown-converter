@@ -1,0 +1,24 @@
+{
+  "id": "short-notice-hidden-until-verified",
+  "description": "A short notice hidden by its own style stays hidden even when it holds most of the page's text: a verification page shows it once its script has run. Text in elements hidden inside it does not count",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

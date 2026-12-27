@@ -1,0 +1,22 @@
+{
+  "id": "layout-table",
+  "description": "A table whose cells hold headings is layout: its cells become blocks",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

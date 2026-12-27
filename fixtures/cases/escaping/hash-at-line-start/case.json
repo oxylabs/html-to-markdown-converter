@@ -1,0 +1,22 @@
+{
+  "id": "hash-at-line-start",
+  "description": "A hash is escaped at the start of a line only",
+  "tags": [
+    "escaping"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

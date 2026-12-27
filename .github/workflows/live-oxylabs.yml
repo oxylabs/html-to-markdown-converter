@@ -1,0 +1,45 @@
+name: Live Oxylabs contract
+
+# The live contract tests against the real Oxylabs Web API (crates/core/tests/live.rs): two
+# paid requests per run, at most four. Started only by hand. The key is the
+# `OXYLABS_WEB_API_KEY` secret of the `live-oxylabs` environment, which has no protection rules
+# of its own: anyone who can start workflows can run this one, on any branch, so only people
+# trusted with the key should have write access. Pull requests (and so forks) never get it.
+on:
+  workflow_dispatch:
+    inputs:
+      stable-url:
+        description: "A stable public page (empty: https://example.com/)"
+        type: string
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  live:
+    name: Live contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: live-oxylabs
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Run the live tests
+        env:
+          HTM_LIVE: "1"
+          OXYLABS_WEB_API_KEY: ${{ secrets.OXYLABS_WEB_API_KEY }}
+          HTM_LIVE_STABLE_URL: ${{ inputs.stable-url }}
+        run: cargo test --locked -p html-to-markdown-converter --features fetch --test live -- --ignored --nocapture

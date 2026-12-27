@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Options",
+  "description": "Conversion options, by their canonical names. Unset options take the mode's defaults.",
+  "type": "object",
+  "properties": {
+    "charset": {
+      "description": "The encoding of byte input, as a WHATWG label; it wins over the page's declaration.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "http_status": {
+      "description": "The HTTP status the caller got when fetching the HTML (100 to 599): evidence for the\nverdict.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint16",
+      "maximum": 599,
+      "minimum": 100
+    },
+    "images": {
+      "description": "What happens to images: `keep`, `with_alt`, `alt` or `drop` (default: `alt` in `llm`,\n`keep` in `full`).",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Images"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "links": {
+      "description": "What happens to links: `keep`, `clean` or `text` (default: `clean` in `llm`, `keep` in\n`full`).",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Links"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "max_depth": {
+      "description": "The deepest element nesting kept as structure, from 1 to 1024 (default 512); deeper\ncontent is flattened.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 512,
+      "maximum": 1024,
+      "minimum": 1
+    },
+    "max_input_bytes": {
+      "description": "The largest input accepted, in bytes, at most 1 GiB (default 32 MiB). On 6,000 real test\npages, a page of 256 KiB or more took at most 23 times its size in memory; raise it with\ncare.",
+      "type": "integer",
+      "format": "uint64",
+      "default": 33554432,
+      "maximum": 1073741824,
+      "minimum": 1
+    },
+    "max_tokens": {
+      "description": "The most tokens the `llm` output may have (at least 1); longer output is cut after the\nlast whole block that fits, or inside the first block if it alone is too long (a list or\ntable that does not fit keeps its first whole items or rows), and the metadata header\ngoes unless the whole first block fits after it. Unset: no limit. `full` output is never\ncut.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint64",
+      "minimum": 1
+    },
+    "metadata_header": {
+      "description": "Whether the Markdown starts with the page's title, description and URL, as YAML front\nmatter (default: on in `llm`, off in `full`).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "mode": {
+      "description": "What the conversion keeps: `llm` (the main content) or `full` (the whole page).",
+      "$ref": "#/$defs/Mode",
+      "default": "llm"
+    },
+    "url": {
+      "description": "The page's URL, an absolute `http` or `https` URL: the base for relative links.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Images": {
+      "description": "What happens to images.",
+      "oneOf": [
+        {
+          "description": "Every image. The `full` default.",
+          "type": "string",
+          "const": "keep"
+        },
+        {
+          "description": "Images that have alt text; the others are left out.",
+          "type": "string",
+          "const": "with_alt"
+        },
+        {
+          "description": "Each image as its alt text, as plain text; images without alt text are left out. The\n`llm` default.",
+          "type": "string",
+          "const": "alt"
+        },
+        {
+          "description": "No images.",
+          "type": "string",
+          "const": "drop"
+        }
+      ]
+    },
+    "Links": {
+      "description": "What happens to links.",
+      "oneOf": [
+        {
+          "description": "Every link as it is. The `full` default.",
+          "type": "string",
+          "const": "keep"
+        },
+        {
+          "description": "Links without tracking parameters (`utm_source`, `fbclid`, …). Links to a place on the\nsame page are written as their text, and so are links to an image file that hold only an\nimage, when images are alt text or dropped. The `llm` default.",
+          "type": "string",
+          "const": "clean"
+        },
+        {
+          "description": "Every link as its text.",
+          "type": "string",
+          "const": "text"
+        }
+      ]
+    },
+    "Mode": {
+      "description": "What a conversion keeps.",
+      "oneOf": [
+        {
+          "description": "Only the main content, for LLMs, RAG pipelines and agents. The default.",
+          "type": "string",
+          "const": "llm"
+        },
+        {
+          "description": "The whole page, converted faithfully.",
+          "type": "string",
+          "const": "full"
+        }
+      ]
+    }
+  }
+}

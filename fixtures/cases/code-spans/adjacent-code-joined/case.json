@@ -1,0 +1,22 @@
+{
+  "id": "adjacent-code-joined",
+  "description": "Code spans in a row become one, so their backticks do not run together",
+  "tags": [
+    "code-spans"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

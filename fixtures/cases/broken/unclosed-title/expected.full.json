@@ -1,0 +1,9 @@
+{
+  "metadata": {
+    "title": "T<p>body"
+  },
+  "signals": {
+    "verdict": "empty",
+    "refetch": true
+  }
+}

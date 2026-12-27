@@ -1,0 +1,22 @@
+{
+  "id": "table-in-parts",
+  "description": "A table laid out in parts, its header and each group of rows in a table of its own inside a layout table, is one table; simple parts make one pipe table",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

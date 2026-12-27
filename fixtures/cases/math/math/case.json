@@ -1,0 +1,22 @@
+{
+  "id": "math",
+  "description": "Math shows its TeX annotation, else its alttext, else its text; block math is a math code block",
+  "tags": [
+    "math"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

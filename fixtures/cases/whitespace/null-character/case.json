@@ -1,0 +1,22 @@
+{
+  "id": "null-character",
+  "description": "U+0000 in text is dropped by the parser and never reaches the output",
+  "tags": [
+    "whitespace"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

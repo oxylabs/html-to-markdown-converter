@@ -1,0 +1,22 @@
+{
+  "id": "transparent-and-container-elements",
+  "description": "Containers hold blocks; phrasing elements keep their text",
+  "tags": [
+    "elements"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

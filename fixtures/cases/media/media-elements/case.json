@@ -1,0 +1,24 @@
+{
+  "id": "media-elements",
+  "description": "Video, audio, iframe, embed and object with an http(s) source become links; the others are dropped",
+  "tags": [
+    "media"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

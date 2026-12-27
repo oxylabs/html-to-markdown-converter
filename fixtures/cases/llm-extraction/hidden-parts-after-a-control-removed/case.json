@@ -1,0 +1,24 @@
+{
+  "id": "hidden-parts-after-a-control-removed",
+  "description": "What a control opens over the page, a menu, a form, a notice, and what is hidden after a control of something else stay out",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "max-depth-above-limit-invalid",
+  "description": "max_depth is at most 1024: deeper limits would make deeply nested input slow",
+  "tags": [
+    "limits"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "max_depth": 1025
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "error": "invalid_option"
+    },
+    "llm": {
+      "error": "invalid_option"
+    }
+  }
+}

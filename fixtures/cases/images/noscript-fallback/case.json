@@ -1,0 +1,24 @@
+{
+  "id": "noscript-fallback",
+  "description": "An img without a source takes the src of the img in a neighboring noscript",
+  "tags": [
+    "images"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

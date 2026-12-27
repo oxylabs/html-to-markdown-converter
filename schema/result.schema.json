@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conversion",
+  "description": "The result of a conversion, in its canonical form.",
+  "type": "object",
+  "properties": {
+    "markdown": {
+      "description": "The Markdown.",
+      "type": "string"
+    },
+    "metadata": {
+      "description": "What the page says about itself.",
+      "$ref": "#/$defs/Metadata"
+    },
+    "mode": {
+      "description": "The mode the conversion ran in.",
+      "$ref": "#/$defs/Mode"
+    },
+    "schema_version": {
+      "description": "The version of this shape.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "signals": {
+      "description": "Whether the HTML looks like the page's content, and why.",
+      "$ref": "#/$defs/Signals"
+    },
+    "source": {
+      "description": "Where the converted HTML came from.",
+      "$ref": "#/$defs/Source"
+    },
+    "token_count": {
+      "description": "The Markdown's token count, when tokens are counted.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint64",
+      "minimum": 0
+    },
+    "tokenizer": {
+      "description": "The method that counted the tokens.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "truncated": {
+      "description": "Whether the Markdown was cut to fit a token limit.",
+      "type": "boolean"
+    },
+    "warnings": {
+      "description": "What the conversion had to change or leave out, in the order it happened.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Warning"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "markdown",
+    "metadata",
+    "signals",
+    "warnings",
+    "truncated",
+    "source"
+  ],
+  "$defs": {
+    "Metadata": {
+      "description": "What the page says about itself (title, description, language, links, Open Graph, JSON-LD).",
+      "type": "object",
+      "properties": {
+        "canonical_url": {
+          "description": "The `<link rel=\"canonical\">` URL, resolved against the document's base URL.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "The page description: `<meta name=\"description\">`, else `og:description`, else\n`twitter:description`, else the first JSON-LD `description`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "json_ld": {
+          "description": "The JSON-LD blocks that are valid JSON, in document order.",
+          "type": "array",
+          "items": true
+        },
+        "language": {
+          "description": "The page language, as declared: `<html lang>`, else the `content-language` meta tag.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "open_graph": {
+          "description": "Open Graph properties (`og:`, `article:`, `book:`, `profile:`, `music:`, `video:`),\neach with its values in document order.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "title": {
+          "description": "The page title: the first `<title>`, else `og:title`, else `twitter:title`, else the\nfirst `<h1>` with text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "The URL the conversion used as the page's address.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "open_graph",
+        "json_ld"
+      ]
+    },
+    "Mode": {
+      "description": "What a conversion keeps.",
+      "oneOf": [
+        {
+          "description": "Only the main content, for LLMs, RAG pipelines and agents. The default.",
+          "type": "string",
+          "const": "llm"
+        },
+        {
+          "description": "The whole page, converted faithfully.",
+          "type": "string",
+          "const": "full"
+        }
+      ]
+    },
+    "Reason": {
+      "description": "One reason behind a verdict.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "The stable reason code.",
+          "type": "string"
+        },
+        "detail": {
+          "description": "What was found.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ]
+    },
+    "Signals": {
+      "description": "Whether the HTML looks like the page's content.",
+      "type": "object",
+      "properties": {
+        "reasons": {
+          "description": "Why the verdict was reached.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reason"
+          }
+        },
+        "refetch": {
+          "description": "Whether fetching the page again (for example through the Oxylabs Web API, with JavaScript\nrendering or from another country) can give its content: true for an empty page, a\nJavaScript app shell, a verification page, an access-denied page and a rate-limit page;\nfalse for `ok`, `thin` and error pages.",
+          "type": "boolean"
+        },
+        "verdict": {
+          "description": "What the HTML looks like.",
+          "$ref": "#/$defs/Verdict"
+        },
+        "visible_text_chars": {
+          "description": "How many characters of visible text the page has.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "verdict",
+        "refetch",
+        "visible_text_chars",
+        "reasons"
+      ]
+    },
+    "Source": {
+      "description": "Where the converted HTML came from.",
+      "type": "object",
+      "properties": {
+        "final_url": {
+          "description": "The final URL after redirects, when the page was fetched.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "Where the HTML came from.",
+          "$ref": "#/$defs/SourceKind"
+        },
+        "request_id": {
+          "description": "The fetch request's id, for support.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requests": {
+          "description": "How many fetch requests were made.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "requests"
+      ]
+    },
+    "SourceKind": {
+      "description": "Where the HTML came from.",
+      "oneOf": [
+        {
+          "description": "The caller passed it.",
+          "type": "string",
+          "const": "input"
+        },
+        {
+          "description": "It was fetched through the Oxylabs Web API.",
+          "type": "string",
+          "const": "oxylabs"
+        }
+      ]
+    },
+    "Verdict": {
+      "description": "What the HTML looks like.",
+      "oneOf": [
+        {
+          "description": "The page's content.",
+          "type": "string",
+          "const": "ok"
+        },
+        {
+          "description": "Content, but very little of it.",
+          "type": "string",
+          "const": "thin"
+        },
+        {
+          "description": "No content.",
+          "type": "string",
+          "const": "empty"
+        },
+        {
+          "description": "A JavaScript application shell without content.",
+          "type": "string",
+          "const": "js_shell"
+        },
+        {
+          "description": "A verification page, such as a CAPTCHA, shown instead of the content.",
+          "type": "string",
+          "const": "challenge"
+        },
+        {
+          "description": "An access-denied page.",
+          "type": "string",
+          "const": "access_denied"
+        },
+        {
+          "description": "A rate-limit page.",
+          "type": "string",
+          "const": "rate_limited"
+        },
+        {
+          "description": "An error page.",
+          "type": "string",
+          "const": "error_page"
+        }
+      ]
+    },
+    "Warning": {
+      "description": "Something the conversion changed or left out.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "The stable warning code.",
+          "$ref": "#/$defs/WarningCode"
+        },
+        "count": {
+          "description": "How many times it happened.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "message": {
+          "description": "One short line: what happened and, where you can act, what to do. It may change.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "count"
+      ]
+    },
+    "WarningCode": {
+      "description": "The stable warning codes.",
+      "oneOf": [
+        {
+          "description": "The input has no HTML tags, so it was converted as text.",
+          "type": "string",
+          "const": "input_not_html"
+        },
+        {
+          "description": "The page is a frameset; the pages of its frames were not fetched.",
+          "type": "string",
+          "const": "frameset_ignored"
+        },
+        {
+          "description": "Byte input had sequences that are invalid in its encoding; each became U+FFFD.",
+          "type": "string",
+          "const": "invalid_bytes_replaced"
+        },
+        {
+          "description": "Content nested deeper than `max_depth`, or lists, quotes or definition lists nested\ndeeper than 32 levels, was flattened into its deepest kept level.",
+          "type": "string",
+          "const": "depth_limit_flattened"
+        },
+        {
+          "description": "The page makes more elements, or more attribute text, than the limits allow for its size, so\nthe converter stopped building it there and the rest of the page was left out.",
+          "type": "string",
+          "const": "node_limit_reached"
+        },
+        {
+          "description": "Relative URLs were kept as written: no base URL is known, or the page has so many\nrelative URLs that making them all absolute would make the output far larger than the\npage.",
+          "type": "string",
+          "const": "relative_urls_unresolved"
+        },
+        {
+          "description": "A link or image with a scheme such as `javascript:` or `data:` was replaced by its text.",
+          "type": "string",
+          "const": "unsafe_url_removed"
+        },
+        {
+          "description": "A link inside another link was reduced to its text.",
+          "type": "string",
+          "const": "nested_link_flattened"
+        },
+        {
+          "description": "An image with a `data:` source was replaced by its alt text.",
+          "type": "string",
+          "const": "data_uri_omitted"
+        },
+        {
+          "description": "An ordered list had a number CommonMark cannot write, so it was written unordered.",
+          "type": "string",
+          "const": "list_number_out_of_range"
+        },
+        {
+          "description": "A table with merged cells, a table inside, code of several lines in a cell, or rows that\na pipe table would pad with thousands of empty cells was passed through as HTML.",
+          "type": "string",
+          "const": "table_simplified"
+        },
+        {
+          "description": "A JSON-LD block was not valid JSON, so the metadata leaves it out.",
+          "type": "string",
+          "const": "json_ld_invalid"
+        },
+        {
+          "description": "The HTML looks like a page that does not show the content: an empty page, an app shell,\na verification, access-denied or rate-limit page, or an error page.",
+          "type": "string",
+          "const": "content_unusable"
+        },
+        {
+          "description": "`llm` mode could not tell the main content apart, so it kept the whole page (without\nits boilerplate).",
+          "type": "string",
+          "const": "extraction_fallback"
+        },
+        {
+          "description": "`llm` mode kept nothing of a page with text: all of it is in menus, page headers and\nfooters or other parts it leaves out, which `full` mode keeps.",
+          "type": "string",
+          "const": "no_main_content"
+        },
+        {
+          "description": "The `llm` output was cut to fit `max_tokens`.",
+          "type": "string",
+          "const": "truncated"
+        },
+        {
+          "description": "`max_tokens` was set in `full` mode, which never cuts its output.",
+          "type": "string",
+          "const": "max_tokens_ignored"
+        },
+        {
+          "description": "The page was not refetched: refetching is off, or it is on but no Oxylabs Web API key\nis set.",
+          "type": "string",
+          "const": "fallback_not_configured"
+        },
+        {
+          "description": "The page was not refetched: its URL is unknown.",
+          "type": "string",
+          "const": "fallback_no_url"
+        },
+        {
+          "description": "The page was fetched through the Oxylabs Web API (paid requests were made).",
+          "type": "string",
+          "const": "fetched_via_oxylabs"
+        },
+        {
+          "description": "Fetching the page through the Oxylabs Web API failed; the result is of the given HTML.",
+          "type": "string",
+          "const": "fallback_failed"
+        }
+      ]
+    }
+  }
+}

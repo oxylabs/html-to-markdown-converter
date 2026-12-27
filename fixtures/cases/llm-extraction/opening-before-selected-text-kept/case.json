@@ -1,0 +1,24 @@
+{
+  "id": "opening-before-selected-text-kept",
+  "description": "The opening between the page's h1 and the text that scoring chose (a standfirst, a date line) stays in llm mode; a menu there still goes",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

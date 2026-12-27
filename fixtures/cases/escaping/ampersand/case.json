@@ -1,0 +1,22 @@
+{
+  "id": "ampersand",
+  "description": "An ampersand is escaped where it would start a character reference",
+  "tags": [
+    "escaping"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

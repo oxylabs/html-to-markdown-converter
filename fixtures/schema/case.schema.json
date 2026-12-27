@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CaseFile",
+  "description": "The contents of `case.json`.",
+  "type": "object",
+  "properties": {
+    "description": {
+      "description": "What the case checks, in one sentence.",
+      "type": "string"
+    },
+    "expect": {
+      "description": "The expectation for each mode in `modes`.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Expectation"
+      }
+    },
+    "id": {
+      "description": "Stable, unique and kebab-case; the same as the case's directory name. Never reused.",
+      "type": "string"
+    },
+    "input": {
+      "description": "The input file, relative to the case directory.",
+      "type": "string"
+    },
+    "input_kind": {
+      "description": "How the input reaches the converter.",
+      "$ref": "#/$defs/InputKind",
+      "default": "text"
+    },
+    "modes": {
+      "description": "The modes the case runs in.",
+      "type": "array",
+      "default": [
+        "full",
+        "llm"
+      ],
+      "items": {
+        "$ref": "#/$defs/Mode"
+      }
+    },
+    "options": {
+      "description": "Options by their canonical names. The runner sets `mode` itself.",
+      "type": "object",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "tags": {
+      "description": "Labels for filtering.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "description",
+    "input",
+    "expect"
+  ],
+  "$defs": {
+    "Expectation": {
+      "description": "What one mode of a case expects: either Markdown (and optionally parts of the result) or an\nerror code.",
+      "type": "object",
+      "properties": {
+        "error": {
+          "description": "The expected error code, for a case that must fail.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "markdown": {
+          "description": "The file holding the byte-exact expected Markdown.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {
+          "description": "The file holding the expected parts of the result; only the fields present are compared.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "InputKind": {
+      "description": "How the input file reaches the converter.",
+      "oneOf": [
+        {
+          "description": "Read as UTF-8 text and passed to `convert`.",
+          "type": "string",
+          "const": "text"
+        },
+        {
+          "description": "Passed as bytes to `convert_bytes`, which detects the encoding.",
+          "type": "string",
+          "const": "bytes"
+        }
+      ]
+    },
+    "Mode": {
+      "description": "A conversion mode, as the fixtures name it.",
+      "oneOf": [
+        {
+          "description": "The whole page.",
+          "type": "string",
+          "const": "full"
+        },
+        {
+          "description": "Only the main content.",
+          "type": "string",
+          "const": "llm"
+        }
+      ]
+    }
+  }
+}

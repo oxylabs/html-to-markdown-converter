@@ -1,0 +1,24 @@
+{
+  "id": "base-href-not-http-ignored",
+  "description": "A base href that is not http(s) is ignored",
+  "tags": [
+    "urls"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

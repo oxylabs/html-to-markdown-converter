@@ -1,0 +1,24 @@
+{
+  "id": "breadcrumb-and-modal-removed",
+  "description": "llm mode leaves out a breadcrumb trail, its current-page item included, and a closed modal overlay holding a form, such as a review form, but keeps a modal with only text, a block only named after the trail and a link that opens a modal",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

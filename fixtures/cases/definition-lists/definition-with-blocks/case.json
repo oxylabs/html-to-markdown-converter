@@ -1,0 +1,22 @@
+{
+  "id": "definition-with-blocks",
+  "description": "Later blocks of a definition follow as paragraphs",
+  "tags": [
+    "definition-lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

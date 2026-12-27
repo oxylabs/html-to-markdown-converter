@@ -1,0 +1,9 @@
+{
+  "signals": {
+    "verdict": "ok",
+    "refetch": false,
+    "visible_text_chars": 1213,
+    "reasons": []
+  },
+  "warnings": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "line-breaks-become-spaces",
+  "description": "A heading is one line: its line breaks become spaces",
+  "tags": [
+    "headings"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

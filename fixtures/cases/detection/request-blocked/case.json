@@ -1,0 +1,24 @@
+{
+  "id": "request-blocked",
+  "description": "A generic request-blocked page is access denied",
+  "tags": [
+    "detection"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

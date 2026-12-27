@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "json_ld": [
+      {
+        "name": "Good"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "json_ld_invalid",
+      "count": 2
+    }
+  ]
+}

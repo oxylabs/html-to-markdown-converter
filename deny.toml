@@ -1,0 +1,67 @@
+# cargo-deny policy: licenses of shipped code, security advisories, duplicate crates, sources.
+# Run with `cargo deny check`.
+
+[graph]
+# The platforms the native packages are built for.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-unknown-linux-musl",
+    "aarch64-unknown-linux-musl",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+]
+all-features = true
+# Features resolved as a build of the shipped code resolves them: dev-dependencies (test tools)
+# neither ship nor turn on features of what ships.
+exclude-dev = true
+
+[advisories]
+ignore = [
+    # Unmaintained, with no known vulnerability. The MCP SDK (rmcp) and schemars depend on it;
+    # look again when either drops it.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; rmcp and schemars still depend on it" },
+]
+
+[licenses]
+# The licenses that may ship in any crate.
+allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC"]
+# Other licenses are approved for particular uses only. A crate that declares one of them (or any
+# other license) anywhere else fails this check until that use is approved too and added to
+# `exceptions`. No crate declares the approved uses listed here, so cargo-deny cannot see them;
+# `cargo xtask notices` writes their notices, and its tests fail when one of these crates or the
+# Rust release changes version:
+#   BSD-2-Clause: one file of futures-channel (src/mpsc/queue.rs);
+#   CC0-1.0: two data files of chardetng (src/data.rs, src/tld.rs);
+#   Unicode-3.0: the Unicode tables of unicode-properties and of the Rust standard library;
+#   Apache-2.0 WITH LLVM-exception: LLVM's libunwind and compiler-rt, from the toolchain;
+#   Microsoft's Visual Studio Enterprise 2026 terms: the C runtime start-up code that its linker
+#   adds to the Windows builds.
+# Dev-dependencies never ship, so they are not checked (cargo-deny's default, kept explicit).
+include-dev = false
+# Exceptions, one crate each: crates used only while building (they never ship), and approved uses.
+exceptions = [
+    # Read by proc-macro2 inside derive macros (serde, schemars): compile time only.
+    { crate = "unicode-ident", allow = ["Unicode-3.0"] },
+    # PyO3's build script reads target names with it: compile time only.
+    { crate = "target-lexicon", allow = ["Apache-2.0 WITH LLVM-exception"] },
+]
+# The allow-list is policy: a license that no crate uses yet is fine.
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    # Releases up to 0.17.9 carry OpenSSL and SSLeay license terms for part of their code; the
+    # project allows 0.17.14 and newer.
+    { crate = "ring:<0.17.14", reason = "older releases include code under the OpenSSL and SSLeay licenses, or are not the reviewed release" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

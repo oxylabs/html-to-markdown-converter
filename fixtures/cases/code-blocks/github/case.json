@@ -1,0 +1,22 @@
+{
+  "id": "github",
+  "description": "GitHub: highlight-source-X on the div; the copy control shows nothing",
+  "tags": [
+    "code-blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

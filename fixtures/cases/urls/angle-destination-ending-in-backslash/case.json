@@ -1,0 +1,24 @@
+{
+  "id": "angle-destination-ending-in-backslash",
+  "description": "A destination in angle brackets ends with a reference, not a backslash, so a later > cannot extend it",
+  "tags": [
+    "urls"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

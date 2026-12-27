@@ -1,0 +1,22 @@
+{
+  "id": "table-body-chosen-keeps-header",
+  "description": "When main-content selection chooses part of a data table, such as its body, the whole table is kept, header included",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "streamed-nested-boundaries",
+  "description": "A fallback with a nested boundary is removed up to its own end, and a segment can carry the next boundary",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

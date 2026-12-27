@@ -1,0 +1,109 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Oxylabs.HtmlToMarkdownConverter</AssemblyName>
+    <RootNamespace>Oxylabs.HtmlToMarkdownConverter</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <DebugType>embedded</DebugType>
+
+    <!-- NuGet package metadata (placeholder PackageId and repository URL until release). -->
+    <IsPackable>true</IsPackable>
+    <PackageId>Oxylabs.HtmlToMarkdownConverter</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Oxylabs</Authors>
+    <Description>Convert HTML to Markdown: llm mode keeps the main content for language models, full mode keeps the whole page.</Description>
+    <PackageTags>html;markdown;llm;rag;converter;scraping</PackageTags>
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Placeholder URL; replace with the public repository URL before publishing. -->
+    <PackageProjectUrl>https://github.com/oxylabs/html-to-markdown-converter</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/oxylabs/html-to-markdown-converter</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+
+    <!-- Directory holding staged runtimes/<rid>/native/<lib> binaries when packing. -->
+    <HtmNativeRuntimesDir Condition="'$(HtmNativeRuntimesDir)' == ''">$(MSBuildProjectDirectory)/runtimes</HtmNativeRuntimesDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Oxylabs.HtmlToMarkdownConverter.Tests" />
+  </ItemGroup>
+
+  <!-- Package documentation and license notices. -->
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../../../LICENSE-MIT" Pack="true" PackagePath="" Link="LICENSE-MIT" Visible="false" />
+    <None Include="../../../../LICENSE-APACHE" Pack="true" PackagePath="" Link="LICENSE-APACHE" Visible="false" />
+    <None Include="../../../../NOTICE" Pack="true" PackagePath="" Link="NOTICE" Visible="false" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+
+  <!-- Native libraries for the eight supported portable RIDs, included only when present. -->
+  <ItemGroup>
+    <None Include="$(HtmNativeRuntimesDir)/linux-x64/native/libhtm.so"
+          Condition="Exists('$(HtmNativeRuntimesDir)/linux-x64/native/libhtm.so')"
+          Pack="true"
+          PackagePath="runtimes/linux-x64/native/libhtm.so"
+          Link="runtimes/linux-x64/native/libhtm.so"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(HtmNativeRuntimesDir)/linux-arm64/native/libhtm.so"
+          Condition="Exists('$(HtmNativeRuntimesDir)/linux-arm64/native/libhtm.so')"
+          Pack="true"
+          PackagePath="runtimes/linux-arm64/native/libhtm.so"
+          Link="runtimes/linux-arm64/native/libhtm.so"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(HtmNativeRuntimesDir)/linux-musl-x64/native/libhtm.so"
+          Condition="Exists('$(HtmNativeRuntimesDir)/linux-musl-x64/native/libhtm.so')"
+          Pack="true"
+          PackagePath="runtimes/linux-musl-x64/native/libhtm.so"
+          Link="runtimes/linux-musl-x64/native/libhtm.so"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(HtmNativeRuntimesDir)/linux-musl-arm64/native/libhtm.so"
+          Condition="Exists('$(HtmNativeRuntimesDir)/linux-musl-arm64/native/libhtm.so')"
+          Pack="true"
+          PackagePath="runtimes/linux-musl-arm64/native/libhtm.so"
+          Link="runtimes/linux-musl-arm64/native/libhtm.so"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(HtmNativeRuntimesDir)/osx-x64/native/libhtm.dylib"
+          Condition="Exists('$(HtmNativeRuntimesDir)/osx-x64/native/libhtm.dylib')"
+          Pack="true"
+          PackagePath="runtimes/osx-x64/native/libhtm.dylib"
+          Link="runtimes/osx-x64/native/libhtm.dylib"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(HtmNativeRuntimesDir)/osx-arm64/native/libhtm.dylib"
+          Condition="Exists('$(HtmNativeRuntimesDir)/osx-arm64/native/libhtm.dylib')"
+          Pack="true"
+          PackagePath="runtimes/osx-arm64/native/libhtm.dylib"
+          Link="runtimes/osx-arm64/native/libhtm.dylib"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(HtmNativeRuntimesDir)/win-x64/native/htm.dll"
+          Condition="Exists('$(HtmNativeRuntimesDir)/win-x64/native/htm.dll')"
+          Pack="true"
+          PackagePath="runtimes/win-x64/native/htm.dll"
+          Link="runtimes/win-x64/native/htm.dll"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(HtmNativeRuntimesDir)/win-arm64/native/htm.dll"
+          Condition="Exists('$(HtmNativeRuntimesDir)/win-arm64/native/htm.dll')"
+          Pack="true"
+          PackagePath="runtimes/win-arm64/native/htm.dll"
+          Link="runtimes/win-arm64/native/htm.dll"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- A package without a native library installs, then fails on its first call. -->
+  <Target Name="HtmRequireNativeLibrary" BeforeTargets="GenerateNuspec">
+    <ItemGroup>
+      <_HtmPackedNative Include="@(None)" Condition="$([System.String]::Copy('%(None.PackagePath)').StartsWith('runtimes/'))" />
+    </ItemGroup>
+    <Error Condition="'@(_HtmPackedNative)' == ''"
+           Text="No native library to pack in $(HtmNativeRuntimesDir): put each platform's library in &lt;rid&gt;/native/ there, as ci/pack.sh does." />
+  </Target>
+
+</Project>

@@ -1,0 +1,22 @@
+{
+  "id": "headed-table-with-code-examples",
+  "description": "A headed table whose cells hold code blocks and two paragraphs lays out examples: its cells become blocks, so the code keeps its lines",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

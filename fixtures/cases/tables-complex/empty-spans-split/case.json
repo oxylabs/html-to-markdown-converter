@@ -1,0 +1,24 @@
+{
+  "id": "empty-spans-split",
+  "description": "An empty cell spanning columns holds no data: it becomes that many empty cells, and rows with no content go unless a span crosses them, so spacer rows and gaps do not make a table HTML",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "wait-page-without-signs",
+  "description": "A page that only says it is checking, with none of the signs, is empty: re-fetched, but not named a challenge",
+  "tags": [
+    "detection"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

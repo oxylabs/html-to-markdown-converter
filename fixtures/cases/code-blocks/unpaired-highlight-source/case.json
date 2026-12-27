@@ -1,0 +1,24 @@
+{
+  "id": "unpaired-highlight-source",
+  "description": "highlight-source-X without its highlight pair names no language; it is not read as highlight-X beside notranslate, which would give source-X",
+  "tags": [
+    "code-blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

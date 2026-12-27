@@ -1,0 +1,27 @@
+{
+  "id": "max-tokens-cuts-first-paragraph",
+  "description": "When even the first paragraph does not fit, it is cut before a word; full output is never cut, and the option is ignored there with a warning",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false,
+    "max_tokens": 10
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

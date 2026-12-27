@@ -1,0 +1,22 @@
+{
+  "id": "text-in-body",
+  "description": "Text directly in the body becomes a paragraph",
+  "tags": [
+    "blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

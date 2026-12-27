@@ -1,0 +1,22 @@
+{
+  "id": "full-width-rows-in-data-table",
+  "description": "A data table with header cells stays a data table when a row of one cell spans it, holding a heading or notes in a list",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "quote-in-list",
+  "description": "A quote in a list item follows the marker",
+  "tags": [
+    "blockquotes"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

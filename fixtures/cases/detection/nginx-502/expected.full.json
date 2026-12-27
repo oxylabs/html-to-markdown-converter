@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "verdict": "error_page",
+    "refetch": false,
+    "visible_text_chars": 28,
+    "reasons": [
+      {
+        "code": "error_page_title",
+        "detail": "title contains \"502 bad gateway\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "28"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

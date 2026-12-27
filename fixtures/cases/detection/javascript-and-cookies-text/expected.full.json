@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "verdict": "challenge",
+    "refetch": true,
+    "visible_text_chars": 110,
+    "reasons": [
+      {
+        "code": "challenge_markup",
+        "detail": "an element's id or class contains \"challenge\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"javascript and cookies\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "110"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

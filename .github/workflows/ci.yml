@@ -1,0 +1,458 @@
+name: CI
+
+# Runs on every pull request, except one that changes only docs/, and by hand (Actions, "Run
+# workflow"): lints and tests on Linux, macOS and Windows (x64 and Arm64; on Windows with Microsoft
+# Defender's real-time scanning on), a build with the minimum supported Rust, the instruction
+# counts, the C library on Linux, macOS and Windows, and the language packages on Linux x64.
+# Every Python wheel is built by the "Python wheels" workflow (wheels.yml), every Node.js package
+# by the "Node packages" workflow (npm.yml), and the Go, .NET, Java, Ruby and PHP packages for
+# every platform by the "Go, .NET, Java, Ruby and PHP packages" workflow (packages.yml).
+on:
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+  workflow_dispatch:
+
+permissions: {}
+
+# A newer push to the same pull request cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Incremental build data is never reused on a fresh runner; leaving it out keeps the caches small.
+  CARGO_INCREMENTAL: 0
+
+# Every job has a time limit so a hung runner cannot run for hours.
+jobs:
+  check:
+    name: Check (format, lints, tests, licenses, workflows)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      # Downloaded crates and compiled dependencies, saved once per toolchain and lockfile; a new
+      # lockfile starts from the newest earlier cache.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: cargo-check-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: cargo-check-${{ runner.os }}-${{ runner.arch }}-
+      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+        with:
+          tool: cargo-deny@0.20.2,zizmor@1.31.1
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      # The workspace build turns on every feature of the library; users build it with fewer.
+      - name: The library alone and with fetching has no warnings either
+        run: |
+          cargo clippy --locked -p html-to-markdown-converter --all-targets -- -D warnings
+          cargo clippy --locked -p html-to-markdown-converter --all-targets --features fetch -- -D warnings
+      - name: Documentation builds without broken links
+        run: cargo doc --locked --workspace --no-deps --document-private-items
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo xtask fixtures check
+      - run: cargo deny --locked check
+      - name: actionlint
+        # Go is preinstalled on the runner; the Go checksum database verifies the pinned version.
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - name: zizmor
+        run: zizmor .
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux, macOS and Windows on Arm64 and x64 (the check job covers Linux x64).
+        os: [ubuntu-24.04-arm, macos-26, macos-26-intel, windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: cargo-test-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: cargo-test-${{ runner.os }}-${{ runner.arch }}-
+      - name: Build the tests
+        run: cargo test --locked --workspace --no-run
+      # The tests run as on a normal Windows computer, where Microsoft Defender scans each file
+      # as it is opened.
+      - name: Turn on Microsoft Defender's real-time scanning (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE/.github/scripts/turn-on-defender.ps1"
+      - run: cargo test --locked --workspace
+
+  msrv:
+    name: Build with the minimum supported Rust (1.95)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust 1.95
+        run: rustup toolchain install 1.95 --profile minimal
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: cargo-msrv-1.95-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-msrv-1.95-${{ runner.os }}-${{ runner.arch }}-
+      # The shipped crates only; development tools may need a newer compiler.
+      - run: >-
+          cargo +1.95 build --locked
+          -p html-to-markdown-converter
+          --features cli
+
+  instructions:
+    name: Instruction counts (Linux)
+    # The instruction count of every benchmark; shared runners are too noisy for wall-clock
+    # times. On a pull request, a benchmark that needs 5% more instructions than on the base
+    # branch fails the job, unless the pull request has the `cost-increase` label and says why.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read # to read the pull request's labels
+    env:
+      GUNGRAUN_HOME: ${{ github.workspace }}/gungraun-results
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the base branch
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+            base/target/
+          key: cargo-instructions-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: cargo-instructions-${{ runner.os }}-${{ runner.arch }}-
+      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+        with:
+          # The runner's version must match the gungraun library in Cargo.lock.
+          tool: gungraun-runner@0.20.0
+      # Valgrind comes from the Snap Store; when that step does not succeed in time, Ubuntu's own
+      # package is used instead. Base and change are measured with the same Valgrind either way.
+      - name: Install Valgrind (Snap Store)
+        id: valgrind
+        continue-on-error: true
+        timeout-minutes: 4
+        uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+        with:
+          tool: valgrind
+      - name: Install Valgrind (Ubuntu's package)
+        if: steps.valgrind.outcome != 'success'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -q
+          # A step above that ran out of time can leave its own apt-get running: wait for it.
+          sudo apt-get install -y -q -o DPkg::Lock::Timeout=300 valgrind
+          valgrind --version
+      - name: Instruction counts of the base branch
+        if: github.event_name == 'pull_request'
+        working-directory: base
+        run: cargo bench --locked -p html-to-markdown-converter --bench instructions -- --save-baseline=base
+      - name: Instruction counts of this change
+        env:
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Labels are read now, not from the event: a label added after the push counts on a re-run.
+          if [ "$EVENT" = pull_request ] && gh pr view "$PR" --json labels --jq '.labels[].name' | grep -qx cost-increase; then
+            set -- --baseline=base
+          elif [ "$EVENT" = pull_request ]; then
+            set -- --baseline=base --callgrind-limits='ir=5%'
+          fi
+          cargo bench --locked -p html-to-markdown-converter --bench instructions -- "$@"
+
+  python:
+    name: Python wheel (Linux x64, Python 3.10 and 3.15)
+    # One wheel, built as the "Python wheels" workflow builds them, then installed and tested on
+    # the oldest and the newest supported Python. That workflow builds and tests every wheel.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: oldest
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: newest
+        with:
+          python-version: "3.15"
+      - name: Install the build tools (maturin and zig, pinned with hashes)
+        env:
+          PYTHON: ${{ steps.oldest.outputs.python-path }}
+        run: |
+          "$PYTHON" -m venv "$RUNNER_TEMP/build-tools"
+          "$RUNNER_TEMP/build-tools/bin/python" -m pip install -q --disable-pip-version-check --require-hashes -r bindings/python/ci/requirements-build.txt
+          echo "$RUNNER_TEMP/build-tools/bin" >> "$GITHUB_PATH"
+      - name: Build the wheel (manylinux_2_34, with zig)
+        working-directory: bindings/python
+        env:
+          PYTHON: ${{ steps.oldest.outputs.python-path }}
+        # The release profile, not the slower one of shipped wheels: this checks the package.
+        run: maturin build --release --locked --out dist --target x86_64-unknown-linux-gnu --zig --compatibility manylinux_2_34 --interpreter "$PYTHON"
+      - name: Check the wheel
+        run: python bindings/python/ci/check_wheels.py inspect bindings/python/dist
+      - name: Test the wheel
+        env:
+          OLDEST: ${{ steps.oldest.outputs.python-path }}
+          NEWEST: ${{ steps.newest.outputs.python-path }}
+        run: python bindings/python/ci/check_wheels.py test bindings/python/dist "$OLDEST" "$NEWEST"
+      - name: Lint and type-check the package
+        working-directory: bindings/python
+        run: |
+          python -m venv /tmp/lint
+          /tmp/lint/bin/python -m pip install -q --disable-pip-version-check --require-hashes -r requirements-lint.txt
+          /tmp/lint/bin/ruff format --check python tests ci
+          /tmp/lint/bin/ruff check python tests ci
+          /tmp/lint/bin/mypy
+
+  # The Node.js package on Linux x64: the addon (release profile), the generated files as
+  # committed, the tests, the declarations against the newest and the oldest supported
+  # TypeScript, and the packed packages installed and tested on Node.js 22, 24 and 26. The "Node
+  # packages" workflow builds and tests every platform.
+  node:
+    name: Node.js package (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: bindings/node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the addon
+        run: npx napi build --platform --no-js --release
+      - name: Check that the generated declarations are committed as built
+        run: git diff --exit-code -- index.d.ts
+      - run: npm test
+      - run: npm run typecheck
+      - name: Check the declarations with the oldest supported TypeScript
+        run: npm exec --yes --package=typescript@5.0.4 -- tsc --noEmit --strict --module nodenext --moduleResolution nodenext --target es2022 typecheck.ts
+      - name: Test the installed packages on Node.js 26
+        run: |
+          npx napi create-npm-dirs
+          node ci/check_packages.mjs
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Test the installed packages on Node.js 22
+        run: node ci/check_packages.mjs
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Test the installed packages on Node.js 24
+        run: node ci/check_packages.mjs
+
+  # The C library for language packages that load a native library: `cargo xtask ffi` builds it
+  # (dist profile), checks that it exports exactly the functions of htm.h and links only system
+  # libraries, compiles the header as C++17, and runs the C smoke test linked dynamically and
+  # statically, under AddressSanitizer and UndefinedBehaviorSanitizer (MSVC: AddressSanitizer
+  # only).
+  ffi:
+    name: C library (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-26, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: cargo-ffi-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: cargo-ffi-${{ runner.os }}-${{ runner.arch }}-
+      - name: Build and check the C library, and run the smoke test
+        if: runner.os != 'Windows'
+        run: cargo xtask ffi
+      - name: Build and check the C library, and run the smoke test (MSVC)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments "-arch=x64 -host_arch=x64"
+          cargo xtask ffi
+
+  # The Go, .NET, Java, Ruby and PHP packages on Linux x64, against the C library and the Java
+  # package's library (release profile): each package's tests and checks, on the oldest supported
+  # version of its language. The "Go, .NET, Java, Ruby and PHP packages" workflow tests every
+  # platform, the newest versions too, and the packages as published.
+  packages:
+    name: Go, .NET, Java, Ruby and PHP packages (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      HTM_LIBRARY_PATH: ${{ github.workspace }}/target/release/libhtm.so
+      HTM_JNI_LIBRARY_PATH: ${{ github.workspace }}/target/release/libhtmjni.so
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: cargo-packages-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: cargo-packages-${{ runner.os }}-${{ runner.arch }}-
+      - name: Build the C library and the Java package's library
+        run: cargo build --locked --release -p html-to-markdown-converter-ffi -p html-to-markdown-converter-jni
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.x"
+          cache: false
+      - name: Go package
+        working-directory: bindings/go
+        run: |
+          CGO_ENABLED=0 go vet ./...
+          CGO_ENABLED=0 go test -count=1 ./...
+          CGO_ENABLED=1 go test -count=1 -race ./...
+          go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+          go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: .NET package
+        working-directory: bindings/dotnet
+        run: dotnet test --solution HtmlToMarkdownConverter.sln -c Release
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Java package
+        working-directory: bindings/java
+        run: ./mvnw -B verify
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.3"
+      - name: Ruby gem
+        working-directory: bindings/ruby
+        run: ruby -S rake test
+      - name: Ruby type signatures
+        working-directory: bindings/ruby
+        run: rbs -I sig validate
+      # A commit of setup-php's main branch, as in the "Go, .NET, Java, Ruby and PHP packages"
+      # workflow.
+      - uses: shivammathur/setup-php@5ce7e2e576dd15b63ab967b972e95cf477a3a6a0 # main of 2026-12-07
+        with:
+          php-version: "8.3"
+          extensions: ffi
+          coverage: none
+          tools: composer
+      - name: PHP package
+        working-directory: bindings/php
+        run: |
+          composer install --no-interaction --no-progress
+          vendor/bin/phpunit
+          vendor/bin/phpstan analyse --no-progress
+          vendor/bin/php-cs-fixer check
+          composer validate --strict
+
+  # One status for the whole run: green only when every job above succeeded. Make it the required
+  # status check.
+  gate:
+    name: gate
+    if: ${{ always() }}
+    needs: [check, test, msrv, instructions, python, node, ffi, packages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: >-
+            ${{ needs.check.result }} ${{ needs.test.result }} ${{ needs.msrv.result }}
+            ${{ needs.instructions.result }} ${{ needs.python.result }} ${{ needs.node.result }}
+            ${{ needs.ffi.result }} ${{ needs.packages.result }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then
+              echo "a required job ended with: $result"
+              exit 1
+            fi
+          done

@@ -1,0 +1,24 @@
+{
+  "id": "link-with-formatting",
+  "description": "Link text keeps its formatting; styles around the whole link stay outside it",
+  "tags": [
+    "links"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

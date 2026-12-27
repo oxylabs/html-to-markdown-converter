@@ -1,0 +1,24 @@
+{
+  "id": "aria-hidden-copy-of-label-kept",
+  "description": "A visual copy hidden from assistive technology whose text is its parent's aria-label stays in llm mode; an icon inside a labelled button still goes",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

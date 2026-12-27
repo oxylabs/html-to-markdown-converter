@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "reasons": [
+      {
+        "code": "access_denied_title",
+        "detail": "title contains \"bot restriction\""
+      },
+      {
+        "code": "access_denied_text",
+        "detail": "text contains \"request as being automated\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "168"
+      }
+    ],
+    "refetch": true,
+    "verdict": "access_denied",
+    "visible_text_chars": 168
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

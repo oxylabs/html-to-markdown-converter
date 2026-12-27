@@ -1,0 +1,8 @@
+{
+  "warnings": [
+    {
+      "code": "relative_urls_unresolved",
+      "count": 4
+    }
+  ]
+}

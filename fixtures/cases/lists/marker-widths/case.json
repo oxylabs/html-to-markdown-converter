@@ -1,0 +1,22 @@
+{
+  "id": "marker-widths",
+  "description": "Each item's content is indented by its own marker's width",
+  "tags": [
+    "lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

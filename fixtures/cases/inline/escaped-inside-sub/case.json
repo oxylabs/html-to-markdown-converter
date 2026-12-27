@@ -1,0 +1,22 @@
+{
+  "id": "escaped-inside-sub",
+  "description": "Text inside sub and sup is escaped as Markdown",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

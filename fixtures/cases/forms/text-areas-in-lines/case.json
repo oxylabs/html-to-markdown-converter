@@ -1,0 +1,22 @@
+{
+  "id": "text-areas-in-lines",
+  "description": "A text area is nothing in llm mode wherever it is, in a heading, a code span or a table cell; in full mode its text is part of the line, as code in a cell",
+  "tags": [
+    "forms"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

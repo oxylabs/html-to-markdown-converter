@@ -1,0 +1,22 @@
+{
+  "id": "whitespace-around-hard-break-removed",
+  "description": "Whitespace next to a line break is removed",
+  "tags": [
+    "breaks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

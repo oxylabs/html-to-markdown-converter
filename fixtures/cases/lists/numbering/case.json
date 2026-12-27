@@ -1,0 +1,22 @@
+{
+  "id": "numbering",
+  "description": "start, reversed and value number the items as browsers do",
+  "tags": [
+    "lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

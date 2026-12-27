@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "verdict": "challenge",
+    "refetch": true,
+    "visible_text_chars": 1999,
+    "reasons": [
+      {
+        "code": "challenge_title",
+        "detail": "title contains \"just a moment\""
+      },
+      {
+        "code": "challenge_noscript",
+        "detail": "<noscript> text contains \"javascript and cookies\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "1999"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Every build of a release uses this exact compiler, so all packages share the same Unicode tables
+# and produce identical output. The supported minimum (`rust-version` in Cargo.toml) is lower.
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

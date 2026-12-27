@@ -1,0 +1,63 @@
+{
+  "name": "html-to-markdown-converter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Convert HTML to Markdown: llm mode keeps the main content for language models, full mode the whole page.",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxylabs/html-to-markdown-converter.git",
+    "directory": "bindings/node"
+  },
+  "homepage": "https://github.com/oxylabs/html-to-markdown-converter#readme",
+  "bugs": {
+    "url": "https://github.com/oxylabs/html-to-markdown-converter/issues"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "htm": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "index.mjs",
+    "cli.js",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "napi": {
+    "binaryName": "html-to-markdown-converter",
+    "dtsHeaderFile": "dts-header.d.ts",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl",
+      "aarch64-unknown-linux-musl",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc"
+    ]
+  },
+  "scripts": {
+    "build": "napi build --platform --release --no-js",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit --strict --module nodenext --moduleResolution nodenext --target es2022 typecheck.ts"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "3.10.9"
+  }
+}

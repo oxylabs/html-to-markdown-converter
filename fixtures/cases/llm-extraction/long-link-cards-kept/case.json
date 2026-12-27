@@ -1,0 +1,24 @@
+{
+  "id": "long-link-cards-kept",
+  "description": "Repeated cards that are links but hold long descriptions are the content of a listing and stay in llm mode, whatever their class says",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

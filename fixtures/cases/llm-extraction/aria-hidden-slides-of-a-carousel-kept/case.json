@@ -1,0 +1,24 @@
+{
+  "id": "aria-hidden-slides-of-a-carousel-kept",
+  "description": "Carousel slides hidden from assistive technology stay in llm mode when a slide like them is shown; a copy of a shown slide and a lone hidden icon still go",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

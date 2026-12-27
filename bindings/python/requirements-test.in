@@ -1,0 +1,3 @@
+# The tools that run the package's tests. Pinned with hashes in requirements-test.txt:
+#   uv pip compile --universal --generate-hashes --python-version 3.10 requirements-test.in -o requirements-test.txt
+pytest==9.0.3

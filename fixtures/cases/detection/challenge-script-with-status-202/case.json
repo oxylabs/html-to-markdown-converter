@@ -1,0 +1,26 @@
+{
+  "id": "challenge-script-with-status-202",
+  "description": "An empty page with a challenge script and a verification notice, served with status 202, is a challenge",
+  "tags": [
+    "detection"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "http_status": 202
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

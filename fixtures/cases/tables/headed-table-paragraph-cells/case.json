@@ -1,0 +1,22 @@
+{
+  "id": "headed-table-paragraph-cells",
+  "description": "A headed table whose cells hold two paragraphs (a name and its symbol) is data: the paragraphs join with <br> in one cell",
+  "tags": [
+    "tables"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "signals": {
+    "reasons": [
+      {
+        "code": "challenge_title",
+        "detail": "title contains \"checking your browser\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"checking your browser\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"verifying your connection\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "107"
+      }
+    ],
+    "refetch": true,
+    "verdict": "challenge",
+    "visible_text_chars": 107
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "absolute-kept-as-written",
+  "description": "Absolute URLs are kept as written unless they have a space, a control character, <, > or a backslash",
+  "tags": [
+    "urls"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hard-breaks-at-block-edges-ignored",
+  "description": "A line break at the start or end of a block is ignored",
+  "tags": [
+    "breaks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

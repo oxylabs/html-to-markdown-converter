@@ -1,0 +1,22 @@
+{
+  "id": "dropped-elements",
+  "description": "Scripts, styles, head content, canvas, image maps, plugin parameters and similar show nothing; neither does an object's fallback content",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "access_denied_text",
+        "detail": "text contains \"an access issue\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "121"
+      }
+    ],
+    "verdict": "access_denied",
+    "visible_text_chars": 121
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

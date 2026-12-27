@@ -1,0 +1,22 @@
+{
+  "id": "code-block-of-lines-in-cell",
+  "description": "A code block of more than one line in a data table's cell keeps its lines: the table is cleaned HTML, the code a <pre> in its cell, a newline before a blank line written &#10; so the table stays one HTML block; one of one line stays code in the line, its spaces kept; a text area is code in full mode only",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

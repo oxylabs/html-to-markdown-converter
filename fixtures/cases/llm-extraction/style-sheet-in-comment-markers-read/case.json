@@ -1,0 +1,24 @@
+{
+  "id": "style-sheet-in-comment-markers-read",
+  "description": "A style sheet wrapped in <!-- and --> (as old pages hide CSS from old browsers) is read from its first rule: the panel it hides by its id is left out in llm mode",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

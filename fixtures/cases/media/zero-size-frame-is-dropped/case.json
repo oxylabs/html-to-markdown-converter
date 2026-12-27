@@ -1,0 +1,24 @@
+{
+  "id": "zero-size-frame-is-dropped",
+  "description": "A frame of at most 1 by 1 pixels shows nothing and is left out, like a tracking pixel",
+  "tags": [
+    "media"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

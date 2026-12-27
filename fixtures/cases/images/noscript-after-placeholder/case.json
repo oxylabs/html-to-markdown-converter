@@ -1,0 +1,24 @@
+{
+  "id": "noscript-after-placeholder",
+  "description": "A noscript of images right after an empty placeholder is shown; pixels, frames and notices are not",
+  "tags": [
+    "images"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

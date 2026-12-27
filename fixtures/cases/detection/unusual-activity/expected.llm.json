@@ -1,0 +1,30 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "challenge_markup",
+        "detail": "an element's id or class contains \"captcha\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"not a robot\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"unusual activity\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "133"
+      }
+    ],
+    "verdict": "challenge",
+    "visible_text_chars": 133
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

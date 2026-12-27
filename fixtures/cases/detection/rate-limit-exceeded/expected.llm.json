@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "rate_limited_text",
+        "detail": "text contains \"rate limit exceeded\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "44"
+      }
+    ],
+    "verdict": "rate_limited",
+    "visible_text_chars": 44
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

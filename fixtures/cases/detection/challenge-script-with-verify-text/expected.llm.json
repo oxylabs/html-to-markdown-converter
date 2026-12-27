@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "reasons": [
+      {
+        "code": "challenge_source",
+        "detail": "a script or frame source contains \"challenge\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"verify you are human\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "62"
+      }
+    ],
+    "refetch": true,
+    "verdict": "challenge",
+    "visible_text_chars": 62
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

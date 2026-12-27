@@ -1,0 +1,14 @@
+{
+  "signals": {
+    "verdict": "thin",
+    "refetch": false,
+    "visible_text_chars": 97,
+    "reasons": [
+      {
+        "code": "visible_text_chars",
+        "detail": "97"
+      }
+    ]
+  },
+  "warnings": []
+}

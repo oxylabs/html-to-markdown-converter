@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "verdict": "challenge",
+    "refetch": true,
+    "visible_text_chars": 51,
+    "reasons": [
+      {
+        "code": "challenge_source",
+        "detail": "a script or frame source contains \"challenge\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"checking your browser\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "51"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

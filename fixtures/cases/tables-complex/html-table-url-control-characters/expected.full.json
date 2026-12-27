@@ -1,0 +1,12 @@
+{
+  "warnings": [
+    {
+      "code": "relative_urls_unresolved",
+      "count": 2
+    },
+    {
+      "code": "table_simplified",
+      "count": 1
+    }
+  ]
+}

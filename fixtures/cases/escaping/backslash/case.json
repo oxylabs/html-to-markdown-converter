@@ -1,0 +1,22 @@
+{
+  "id": "backslash",
+  "description": "A backslash is escaped before ASCII punctuation and at the end of a line",
+  "tags": [
+    "escaping"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

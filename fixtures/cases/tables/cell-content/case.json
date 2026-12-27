@@ -1,0 +1,22 @@
+{
+  "id": "cell-content",
+  "description": "Cells are one line: pipes escaped everywhere, blocks and breaks as <br>, lists as - items, code blocks of one line as code spans that keep their spaces",
+  "tags": [
+    "tables"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

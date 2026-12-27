@@ -1,0 +1,24 @@
+{
+  "id": "international-hosts",
+  "description": "Host names with non-ASCII letters are kept as written",
+  "tags": [
+    "urls"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://bücher.de/a/"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

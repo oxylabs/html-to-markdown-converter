@@ -1,0 +1,5 @@
+---
+title: "Hidden heading"
+---
+
+Text

@@ -1,0 +1,24 @@
+{
+  "id": "relative-without-base",
+  "description": "With no base, relative URLs are kept as written, with a warning",
+  "tags": [
+    "urls"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

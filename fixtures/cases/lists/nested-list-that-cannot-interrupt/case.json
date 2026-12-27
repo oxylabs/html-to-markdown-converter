@@ -1,0 +1,22 @@
+{
+  "id": "nested-list-that-cannot-interrupt",
+  "description": "A nested ordered list that does not start at 1 cannot follow its item's paragraph directly, so the list is loose",
+  "tags": [
+    "lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

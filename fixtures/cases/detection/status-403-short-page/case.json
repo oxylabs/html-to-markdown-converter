@@ -1,0 +1,26 @@
+{
+  "id": "status-403-short-page",
+  "description": "A short page with status 403 is access denied",
+  "tags": [
+    "detection"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "http_status": 403
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

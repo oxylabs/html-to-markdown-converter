@@ -1,0 +1,24 @@
+{
+  "id": "json-ld-in-body",
+  "description": "JSON-LD anywhere in the document is read, and never appears in the Markdown",
+  "tags": [
+    "metadata"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

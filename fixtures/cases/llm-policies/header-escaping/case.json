@@ -1,0 +1,22 @@
+{
+  "id": "header-escaping",
+  "description": "Header values are double-quoted, with quotes, backslashes and line separators escaped",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

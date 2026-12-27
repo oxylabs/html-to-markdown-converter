@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "reasons": [
+      {
+        "code": "rate_limited_text",
+        "detail": "text contains \"访问过于频繁\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "20"
+      }
+    ],
+    "refetch": true,
+    "verdict": "rate_limited",
+    "visible_text_chars": 20
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

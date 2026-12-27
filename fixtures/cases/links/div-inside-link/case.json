@@ -1,0 +1,24 @@
+{
+  "id": "div-inside-link",
+  "description": "A div inside a link: the link wraps the block's text",
+  "tags": [
+    "links"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

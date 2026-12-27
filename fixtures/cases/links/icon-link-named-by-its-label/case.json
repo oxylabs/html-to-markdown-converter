@@ -1,0 +1,24 @@
+{
+  "id": "icon-link-named-by-its-label",
+  "description": "In full mode a link that shows nothing (an icon, an unnamed graphic) is written with its aria-label as its text, apart from the text before it; llm mode drops it; a link with text or an image keeps them, and one with neither text nor label is dropped",
+  "tags": [
+    "links"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

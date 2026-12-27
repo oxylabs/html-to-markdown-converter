@@ -1,0 +1,6 @@
+{
+  "signals": {
+    "verdict": "challenge",
+    "refetch": true
+  }
+}

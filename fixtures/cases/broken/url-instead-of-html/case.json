@@ -1,0 +1,24 @@
+{
+  "id": "url-instead-of-html",
+  "description": "A URL passed as the HTML is converted as text, with a hint",
+  "tags": [
+    "broken"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

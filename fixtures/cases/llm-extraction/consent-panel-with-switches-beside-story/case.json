@@ -1,0 +1,24 @@
+{
+  "id": "consent-panel-with-switches-beside-story",
+  "description": "A panel of cookie-named switches beside a story is a consent panel: llm mode leaves it out, descriptions included, and keeps the story whole",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "verdict": "js_shell",
+    "refetch": true,
+    "visible_text_chars": 39,
+    "reasons": [
+      {
+        "code": "js_shell_noscript",
+        "detail": "<noscript> text contains \"enable javascript\""
+      },
+      {
+        "code": "js_shell_noscript",
+        "detail": "<noscript> text contains \"javascript is required\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "39"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "unclosed-attribute-quote",
+  "description": "An unclosed quote swallows the rest, and the tag is dropped at the end",
+  "tags": [
+    "broken"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "signals": {
+    "refetch": true,
+    "verdict": "access_denied"
+  }
+}

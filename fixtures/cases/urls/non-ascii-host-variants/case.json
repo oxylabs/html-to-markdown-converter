@@ -1,0 +1,24 @@
+{
+  "id": "non-ascii-host-variants",
+  "description": "Hosts with non-ASCII letters are kept as written when they can be, and are not links when they are percent-encoded or malformed, such as one slash followed by a backslash",
+  "tags": [
+    "urls"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://example.com/"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

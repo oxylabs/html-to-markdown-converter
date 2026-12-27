@@ -1,0 +1,24 @@
+{
+  "id": "link-title",
+  "description": "A title is written in quotes, with quotes escaped, a backslash escaped only where it would escape the next character, and newlines as spaces; a blank title is left out",
+  "tags": [
+    "links"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ordered-list-in-cell",
+  "description": "A list in a table's cell keeps its items' numbers: from start, value and reversed",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

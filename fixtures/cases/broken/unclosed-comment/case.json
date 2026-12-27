@@ -1,0 +1,22 @@
+{
+  "id": "unclosed-comment",
+  "description": "An unclosed comment runs to the end",
+  "tags": [
+    "broken"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

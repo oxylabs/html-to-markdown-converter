@@ -1,0 +1,22 @@
+{
+  "id": "readings-of-whitespace-and-symbols",
+  "description": "Spans next to a line separator or a symbol are written only where every renderer reads them the same; elsewhere their emphasis is dropped and the text kept",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

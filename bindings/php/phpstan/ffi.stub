@@ -1,0 +1,29 @@
+<?php
+
+/*
+ * For static analysis only: the functions of the converter's C library on an FFI instance, as
+ * declared in resources/htm.h, and the structs they return as FFI reads them: a NULL pointer is
+ * null, an integer an int, and a pointer to n items is indexed like a list of them.
+ */
+
+/**
+ * @phpstan-type HtmStr object{ptr: FFI\CData|null, len: int<0, max>}
+ * @phpstan-type HtmProperty object{name: HtmStr, values: list<HtmStr>|null, values_len: int<0, max>}
+ * @phpstan-type HtmReason object{code: HtmStr, detail: HtmStr}
+ * @phpstan-type HtmWarning object{code: HtmStr, message: HtmStr, count: int}
+ * @phpstan-type HtmView object{schema_version: int, mode: HtmStr, markdown: HtmStr, title: HtmStr, description: HtmStr, language: HtmStr, canonical_url: HtmStr, url: HtmStr, open_graph: list<HtmProperty>|null, open_graph_len: int<0, max>, json_ld: list<HtmStr>|null, json_ld_len: int<0, max>, verdict: HtmStr, refetch: int, visible_text_chars: int, reasons: list<HtmReason>|null, reasons_len: int<0, max>, warnings: list<HtmWarning>|null, warnings_len: int<0, max>, truncated: int, source_kind: HtmStr, source_final_url: HtmStr, source_request_id: HtmStr, source_requests: int, has_token_count: int, token_count: int, tokenizer: HtmStr}
+ *
+ * @method int htm_abi_version()
+ * @method FFI\CData htm_convert(string $html, int $html_len, string $options_json, int $options_len, string $fallback_json, int $fallback_len, ?string $api_key, int $api_key_len)
+ * @method FFI\CData htm_convert_bytes(string $html, int $html_len, string $options_json, int $options_len, string $fallback_json, int $fallback_len, ?string $api_key, int $api_key_len)
+ * @method FFI\CData htm_convert_url(string $url, int $url_len, string $options_json, int $options_len, string $fallback_json, int $fallback_len, ?string $api_key, int $api_key_len)
+ * @method int htm_result_status(FFI\CData $result)
+ * @method HtmView|null htm_result_view(FFI\CData $result)
+ * @method FFI\CData|null htm_result_json(FFI\CData $result, FFI\CData $out_len)
+ * @method FFI\CData|null htm_result_error_code(FFI\CData $result, FFI\CData $out_len)
+ * @method FFI\CData|null htm_result_error_message(FFI\CData $result, FFI\CData $out_len)
+ * @method int htm_result_http_status(FFI\CData $result)
+ * @method void htm_result_free(FFI\CData $result)
+ */
+final class FFI {}
+

@@ -1,0 +1,24 @@
+{
+  "id": "url-option-invalid",
+  "description": "A url option that is not a valid absolute http(s) URL is an invalid option",
+  "tags": [
+    "urls"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://exa mple.com/"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "error": "invalid_option"
+    },
+    "llm": {
+      "error": "invalid_option"
+    }
+  }
+}

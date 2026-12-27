@@ -1,0 +1,24 @@
+{
+  "id": "protected-main-in-navigation-kept",
+  "description": "The only main element and its ancestors are never removed, even inside a navigation landmark",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

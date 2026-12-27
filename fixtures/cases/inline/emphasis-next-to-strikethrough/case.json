@@ -1,0 +1,22 @@
+{
+  "id": "emphasis-next-to-strikethrough",
+  "description": "Emphasis next to strikethrough is written only where every renderer with strikethrough reads it as emphasis; elsewhere it is dropped and its text kept",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

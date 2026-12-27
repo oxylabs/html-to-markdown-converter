@@ -1,0 +1,22 @@
+{
+  "id": "page-structure-elements",
+  "description": "Page sections are containers in full mode; column groups, option groups and text tracks show nothing",
+  "tags": [
+    "elements"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

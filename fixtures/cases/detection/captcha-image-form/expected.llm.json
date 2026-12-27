@@ -1,0 +1,30 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "challenge_form",
+        "detail": "a form action contains \"captcha\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"not a robot\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"enter the characters you see\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "157"
+      }
+    ],
+    "verdict": "challenge",
+    "visible_text_chars": 157
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

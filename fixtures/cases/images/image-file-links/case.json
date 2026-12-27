@@ -1,0 +1,26 @@
+{
+  "id": "image-file-links",
+  "description": "With clean links and images as alt text, a link to an image file that holds only an image is written as the image; a link with text, or to a page, stays a link",
+  "tags": [
+    "images",
+    "links"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/sauce/",
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

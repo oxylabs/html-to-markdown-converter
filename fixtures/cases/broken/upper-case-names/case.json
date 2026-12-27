@@ -1,0 +1,22 @@
+{
+  "id": "upper-case-names",
+  "description": "Element and attribute names are case-insensitive",
+  "tags": [
+    "broken"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "warnings": [
+    {
+      "code": "nested_link_flattened",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+name: Python wheels
+
+# Every wheel of the Python package and its source distribution, each installed and tested on
+# its own kind of machine. The jobs follow the CI that maturin generates (`maturin generate-ci
+# github`):
+# - Linux: manylinux_2_34 (glibc 2.34) and musllinux_1_2 wheels built with zig on x64 and Arm64
+#   runners, so they hold LLVM's runtime and no GPL or LGPL code (none of GCC's runtime, and from
+#   glibc 2.33 on no glibc code is linked in); then tested on the same kinds of machine
+#   (musllinux in Alpine);
+# - macOS and Windows: built and tested on their own runners, x64 and Arm64.
+# Per system: a stable-ABI wheel for Python 3.10 and newer, a wheel for free-threaded Python 3.14,
+# and a free-threaded stable-ABI wheel for Python 3.15 and newer. musllinux gets the first only.
+# maturin (and zig on Linux) comes from bindings/python/ci/requirements-build.txt, pinned with hashes.
+#
+# Started by hand (for example before a release), and on a pull request that changes this
+# workflow or its scripts.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/wheels.yml
+      - bindings/python/ci/**
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  manylinux:
+    name: manylinux_2_34 ${{ matrix.target }}
+    runs-on: ${{ matrix.target == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64, aarch64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain and the target
+        env:
+          TARGET: ${{ matrix.target }}-unknown-linux-gnu
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py310
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py314t
+        with:
+          python-version: "3.14t"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py315t
+        with:
+          python-version: "3.15t"
+      - name: Install the build tools (maturin and zig, pinned with hashes)
+        env:
+          PYTHON: ${{ steps.py310.outputs.python-path }}
+        run: |
+          "$PYTHON" -m venv "$RUNNER_TEMP/build-tools"
+          "$RUNNER_TEMP/build-tools/bin/python" -m pip install -q --disable-pip-version-check --require-hashes -r bindings/python/ci/requirements-build.txt
+          echo "$RUNNER_TEMP/build-tools/bin" >> "$GITHUB_PATH"
+      - name: Build the stable-ABI wheel (Python 3.10 and newer)
+        working-directory: bindings/python
+        env:
+          TARGET: ${{ matrix.target }}-unknown-linux-gnu
+          PYTHON: ${{ steps.py310.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --zig --compatibility manylinux_2_34 --interpreter "$PYTHON"
+      - name: Build the wheel for free-threaded Python 3.14
+        working-directory: bindings/python
+        env:
+          TARGET: ${{ matrix.target }}-unknown-linux-gnu
+          PYTHON: ${{ steps.py314t.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --zig --compatibility manylinux_2_34 --interpreter "$PYTHON"
+      - name: Build the free-threaded stable-ABI wheel (Python 3.15 and newer)
+        working-directory: bindings/python
+        env:
+          TARGET: ${{ matrix.target }}-unknown-linux-gnu
+          PYTHON: ${{ steps.py315t.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --zig --compatibility manylinux_2_34 --interpreter "$PYTHON"
+      - name: Check the wheels
+        run: python3 bindings/python/ci/check_wheels.py inspect bindings/python/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-manylinux-${{ matrix.target }}
+          path: bindings/python/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  musllinux:
+    name: musllinux_1_2 ${{ matrix.target }}
+    runs-on: ${{ matrix.target == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64, aarch64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain and the target
+        env:
+          TARGET: ${{ matrix.target }}-unknown-linux-musl
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py310
+        with:
+          python-version: "3.10"
+      - name: Install the build tools (maturin and zig, pinned with hashes)
+        env:
+          PYTHON: ${{ steps.py310.outputs.python-path }}
+        run: |
+          "$PYTHON" -m venv "$RUNNER_TEMP/build-tools"
+          "$RUNNER_TEMP/build-tools/bin/python" -m pip install -q --disable-pip-version-check --require-hashes -r bindings/python/ci/requirements-build.txt
+          echo "$RUNNER_TEMP/build-tools/bin" >> "$GITHUB_PATH"
+      - name: Build the stable-ABI wheel (Python 3.10 and newer)
+        working-directory: bindings/python
+        env:
+          TARGET: ${{ matrix.target }}-unknown-linux-musl
+          PYTHON: ${{ steps.py310.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --zig --compatibility musllinux_1_2 --interpreter "$PYTHON"
+      - name: Check the wheel
+        run: python3 bindings/python/ci/check_wheels.py inspect bindings/python/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-musllinux-${{ matrix.target }}
+          path: bindings/python/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  linux-test:
+    name: Test ${{ matrix.wheels }}
+    needs: [manylinux, musllinux]
+    runs-on: ${{ endsWith(matrix.wheels, 'aarch64') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        wheels: [manylinux-x86_64, manylinux-aarch64, musllinux-x86_64, musllinux-aarch64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels-${{ matrix.wheels }}
+          path: bindings/python/dist
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: startsWith(matrix.wheels, 'manylinux')
+        id: py310
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: startsWith(matrix.wheels, 'manylinux')
+        id: py314
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: startsWith(matrix.wheels, 'manylinux')
+        id: py314t
+        with:
+          python-version: "3.14t"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: startsWith(matrix.wheels, 'manylinux')
+        id: py315
+        with:
+          python-version: "3.15"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: startsWith(matrix.wheels, 'manylinux')
+        id: py315t
+        with:
+          python-version: "3.15t"
+      - name: Test the wheels (oldest and newest Python, and the free-threaded ones)
+        if: startsWith(matrix.wheels, 'manylinux')
+        env:
+          PY310: ${{ steps.py310.outputs.python-path }}
+          PY314: ${{ steps.py314.outputs.python-path }}
+          PY314T: ${{ steps.py314t.outputs.python-path }}
+          PY315: ${{ steps.py315.outputs.python-path }}
+          PY315T: ${{ steps.py315t.outputs.python-path }}
+        run: python bindings/python/ci/check_wheels.py test bindings/python/dist "$PY310" "$PY314" "$PY314T" "$PY315" "$PY315T"
+      - name: Test the wheel in Alpine (oldest and newest Python)
+        if: startsWith(matrix.wheels, 'musllinux')
+        run: |
+          for image in \
+            python:3.10-alpine@sha256:8ca9f9d0f4df2af674092e7e9d79ce7985e783cecfe070f8ea850801b6520bf7 \
+            python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+          do
+            docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work "$image" \
+              python bindings/python/ci/check_wheels.py test bindings/python/dist python
+          done
+
+  macos:
+    name: macOS ${{ matrix.target }}
+    runs-on: ${{ matrix.target == 'x86_64' && 'macos-26-intel' || 'macos-26' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64, aarch64]
+    env:
+      # The oldest macOS the wheels run on (Rust's minimum on Intel; the first for Apple silicon).
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.target == 'x86_64' && '10.12' || '11.0' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py310
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py314
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py314t
+        with:
+          python-version: "3.14t"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py315
+        with:
+          python-version: "3.15"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py315t
+        with:
+          python-version: "3.15t"
+      - name: Install the pinned Rust toolchain and the target
+        env:
+          TARGET: ${{ matrix.target }}-apple-darwin
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - name: Install the build tools (maturin, pinned with hashes)
+        env:
+          PYTHON: ${{ steps.py310.outputs.python-path }}
+        run: |
+          "$PYTHON" -m venv "$RUNNER_TEMP/build-tools"
+          tools="$RUNNER_TEMP/build-tools/bin"
+          "$tools/python" -m pip install -q --disable-pip-version-check --require-hashes -r bindings/python/ci/requirements-build.txt
+          echo "$tools" >> "$GITHUB_PATH"
+      - name: Build the stable-ABI wheel (Python 3.10 and newer)
+        working-directory: bindings/python
+        env:
+          TARGET: ${{ matrix.target }}-apple-darwin
+          PYTHON: ${{ steps.py310.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --interpreter "$PYTHON"
+      - name: Build the wheel for free-threaded Python 3.14
+        working-directory: bindings/python
+        env:
+          TARGET: ${{ matrix.target }}-apple-darwin
+          PYTHON: ${{ steps.py314t.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --interpreter "$PYTHON"
+      - name: Build the free-threaded stable-ABI wheel (Python 3.15 and newer)
+        working-directory: bindings/python
+        env:
+          TARGET: ${{ matrix.target }}-apple-darwin
+          PYTHON: ${{ steps.py315t.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --interpreter "$PYTHON"
+      - name: Check the wheels
+        run: python bindings/python/ci/check_wheels.py inspect bindings/python/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-macos-${{ matrix.target }}
+          path: bindings/python/dist
+          if-no-files-found: error
+          retention-days: 7
+      - name: Test the wheels (oldest and newest Python, and the free-threaded ones)
+        env:
+          PY310: ${{ steps.py310.outputs.python-path }}
+          PY314: ${{ steps.py314.outputs.python-path }}
+          PY314T: ${{ steps.py314t.outputs.python-path }}
+          PY315: ${{ steps.py315.outputs.python-path }}
+          PY315T: ${{ steps.py315t.outputs.python-path }}
+        run: python bindings/python/ci/check_wheels.py test bindings/python/dist "$PY310" "$PY314" "$PY314T" "$PY315" "$PY315T"
+
+  windows:
+    name: Windows ${{ matrix.target }}
+    runs-on: ${{ matrix.target == 'aarch64' && 'windows-11-arm' || 'windows-2025' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x64, aarch64]
+    env:
+      # Python for Windows on Arm64 starts at 3.11.
+      OLDEST: ${{ matrix.target == 'aarch64' && '3.11' || '3.10' }}
+      ARCH: ${{ matrix.target == 'aarch64' && 'arm64' || 'x64' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: oldest
+        with:
+          python-version: ${{ env.OLDEST }}
+          architecture: ${{ env.ARCH }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py314
+        with:
+          python-version: "3.14"
+          architecture: ${{ env.ARCH }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py314t
+        with:
+          python-version: "3.14t"
+          architecture: ${{ env.ARCH }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py315
+        with:
+          python-version: "3.15"
+          architecture: ${{ env.ARCH }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py315t
+        with:
+          python-version: "3.15t"
+          architecture: ${{ env.ARCH }}
+      - name: Install the pinned Rust toolchain and the target
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target == 'aarch64' && 'aarch64' || 'x86_64' }}-pc-windows-msvc
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - name: Install the build tools (maturin, pinned with hashes)
+        shell: bash
+        env:
+          PYTHON: ${{ steps.oldest.outputs.python-path }}
+        run: |
+          "$PYTHON" -m venv "$RUNNER_TEMP/build-tools"
+          tools="$RUNNER_TEMP/build-tools/Scripts"
+          "$tools/python" -m pip install -q --disable-pip-version-check --require-hashes -r bindings/python/ci/requirements-build.txt
+          echo "$tools" >> "$GITHUB_PATH"
+      - name: Build the stable-ABI wheel (Python 3.10 and newer)
+        working-directory: bindings/python
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target == 'aarch64' && 'aarch64' || 'x86_64' }}-pc-windows-msvc
+          PYTHON: ${{ steps.oldest.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --interpreter "$PYTHON"
+      - name: Build the wheel for free-threaded Python 3.14
+        working-directory: bindings/python
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target == 'aarch64' && 'aarch64' || 'x86_64' }}-pc-windows-msvc
+          PYTHON: ${{ steps.py314t.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --interpreter "$PYTHON"
+      - name: Build the free-threaded stable-ABI wheel (Python 3.15 and newer)
+        working-directory: bindings/python
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target == 'aarch64' && 'aarch64' || 'x86_64' }}-pc-windows-msvc
+          PYTHON: ${{ steps.py315t.outputs.python-path }}
+        run: maturin build --profile dist --locked --out dist --target "$TARGET" --interpreter "$PYTHON"
+      - name: Check the wheels
+        run: python bindings/python/ci/check_wheels.py inspect bindings/python/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-windows-${{ matrix.target }}
+          path: bindings/python/dist
+          if-no-files-found: error
+          retention-days: 7
+      - name: Test the wheels (oldest and newest Python, and the free-threaded ones)
+        env:
+          PY_OLDEST: ${{ steps.oldest.outputs.python-path }}
+          PY314: ${{ steps.py314.outputs.python-path }}
+          PY314T: ${{ steps.py314t.outputs.python-path }}
+          PY315: ${{ steps.py315.outputs.python-path }}
+          PY315T: ${{ steps.py315t.outputs.python-path }}
+        shell: bash
+        run: python bindings/python/ci/check_wheels.py test bindings/python/dist "$PY_OLDEST" "$PY314" "$PY314T" "$PY315" "$PY315T"
+
+  sdist:
+    name: Source distribution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the build tools (maturin, pinned with hashes)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/build-tools"
+          "$RUNNER_TEMP/build-tools/bin/python" -m pip install -q --disable-pip-version-check --require-hashes -r bindings/python/ci/requirements-build.txt
+          echo "$RUNNER_TEMP/build-tools/bin" >> "$GITHUB_PATH"
+      - name: Build the source distribution
+        working-directory: bindings/python
+        run: maturin sdist --out dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdist
+          path: bindings/python/dist
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: newest
+        with:
+          python-version: "3.15"
+      - name: Build a wheel from the source distribution, as pip does without a matching wheel
+        run: python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/from-sdist" bindings/python/dist/*.tar.gz
+      - name: Test it
+        env:
+          PY315: ${{ steps.newest.outputs.python-path }}
+        run: python bindings/python/ci/check_wheels.py test "$RUNNER_TEMP/from-sdist" "$PY315"

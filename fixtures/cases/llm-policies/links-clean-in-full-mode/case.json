@@ -1,0 +1,24 @@
+{
+  "id": "links-clean-in-full-mode",
+  "description": "An explicit links: clean also applies in full mode",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "links": "clean"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

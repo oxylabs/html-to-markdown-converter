@@ -1,0 +1,24 @@
+{
+  "id": "hidden-link-block-stays-hidden",
+  "description": "A block of links hidden by its own style stays hidden even when it holds most of the page's text: it is a menu or a footer, not the content",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

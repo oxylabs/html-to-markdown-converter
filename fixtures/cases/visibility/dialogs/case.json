@@ -1,0 +1,22 @@
+{
+  "id": "dialogs",
+  "description": "An open dialog shows in full mode and a closed one does not; llm mode leaves dialogs out as overlays",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

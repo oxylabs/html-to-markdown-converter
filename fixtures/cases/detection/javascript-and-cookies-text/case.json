@@ -1,0 +1,24 @@
+{
+  "id": "javascript-and-cookies-text",
+  "description": "A notice that the browser must allow JavaScript and cookies, with challenge markup, is a challenge",
+  "tags": [
+    "detection"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

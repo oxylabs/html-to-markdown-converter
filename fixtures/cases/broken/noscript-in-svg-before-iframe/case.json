@@ -1,0 +1,24 @@
+{
+  "id": "noscript-in-svg-before-iframe",
+  "description": "A noscript start tag inside SVG is a foreign element that the SVG closes, so a later iframe is not inside a noscript: its fallback text stays hidden and the page after it is kept",
+  "tags": [
+    "broken"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

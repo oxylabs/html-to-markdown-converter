@@ -1,0 +1,22 @@
+{
+  "id": "levels",
+  "description": "h1 to h6 become ATX headings of the same level",
+  "tags": [
+    "headings"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

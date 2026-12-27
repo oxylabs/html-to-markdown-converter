@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": false,
+    "reasons": [
+      {
+        "code": "error_page_title",
+        "detail": "title contains \"503 service unavailable\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "77"
+      }
+    ],
+    "verdict": "error_page",
+    "visible_text_chars": 77
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

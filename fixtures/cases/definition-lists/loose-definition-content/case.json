@@ -1,0 +1,22 @@
+{
+  "id": "loose-definition-content",
+  "description": "Content in a definition list outside terms and definitions stays",
+  "tags": [
+    "definition-lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

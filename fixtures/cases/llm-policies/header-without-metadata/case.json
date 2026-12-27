@@ -1,0 +1,22 @@
+{
+  "id": "header-without-metadata",
+  "description": "A page without title, description or URL gets no header",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

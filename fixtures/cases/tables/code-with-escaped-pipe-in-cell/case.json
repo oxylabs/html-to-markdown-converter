@@ -1,0 +1,22 @@
+{
+  "id": "code-with-escaped-pipe-in-cell",
+  "description": "Code with a backslash before a pipe in a cell is written in code tags, as table parsers would split the cell there",
+  "tags": [
+    "tables"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

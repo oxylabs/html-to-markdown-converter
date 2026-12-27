@@ -1,0 +1,22 @@
+{
+  "id": "wbr-produces-nothing",
+  "description": "A word-break opportunity produces nothing",
+  "tags": [
+    "breaks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

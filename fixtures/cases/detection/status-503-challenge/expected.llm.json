@@ -1,0 +1,30 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "challenge_source",
+        "detail": "a script or frame source contains \"challenge\""
+      },
+      {
+        "code": "challenge_title",
+        "detail": "title contains \"just a moment\""
+      },
+      {
+        "code": "http_status",
+        "detail": "503"
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "19"
+      }
+    ],
+    "verdict": "challenge",
+    "visible_text_chars": 19
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

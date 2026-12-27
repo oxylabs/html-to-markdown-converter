@@ -1,0 +1,22 @@
+{
+  "id": "code-block-in-code-element",
+  "description": "A code block of more than one line inside a code element is a code block, named by the code element's language; one of one line stays part of the code span",
+  "tags": [
+    "code-blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

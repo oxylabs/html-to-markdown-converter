@@ -1,0 +1,24 @@
+{
+  "id": "hidden-popup-form-stays-hidden",
+  "description": "A form hidden by its own style stays hidden even when it holds most of the page's text: it is a popup, not the content",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

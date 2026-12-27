@@ -1,0 +1,22 @@
+{
+  "id": "strong-elements",
+  "description": "strong and b become strong emphasis",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "image-basic",
+  "description": "An image is written with its alt text, resolved source and title",
+  "tags": [
+    "images"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "aria-hidden-slides-beside-the-active-one-kept",
+  "description": "Slides and tabs hidden from assistive technology stay in llm mode beside one that is shown and marked as the active one, or when the page describes them all as slides; copies of a slide, a price written twice and a pop-up still go",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

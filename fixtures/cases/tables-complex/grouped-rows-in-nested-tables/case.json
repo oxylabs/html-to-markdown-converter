@@ -1,0 +1,24 @@
+{
+  "id": "grouped-rows-in-nested-tables",
+  "description": "A one-column table whose rows each hold a table is layout: inner tables as wide as each other, a header and groups of rows, are one table with the header first; a data table holding tables stays cleaned HTML with the inner table in its cell; any other inner table is written on its own",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

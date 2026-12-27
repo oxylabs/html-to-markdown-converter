@@ -1,0 +1,7 @@
+# LF everywhere, also in Windows checkouts: output and expected files are LF-only.
+* text=auto eol=lf
+# Windows batch files need CRLF: cmd.exe misreads labels in LF files.
+*.cmd text eol=crlf
+
+# Test data is byte-exact: never convert line endings in fixtures.
+fixtures/** -text

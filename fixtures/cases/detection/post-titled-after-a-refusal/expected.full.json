@@ -1,0 +1,20 @@
+{
+  "signals": {
+    "refetch": false,
+    "reasons": [
+      {
+        "code": "visible_text_chars",
+        "detail": "325"
+      }
+    ],
+    "verdict": "thin",
+    "visible_text_chars": 325
+  },
+  "warnings": [
+    {
+      "code": "relative_urls_unresolved",
+      "count": 5,
+      "message": "relative URLs were kept as written because the base URL is unknown; pass url to resolve them"
+    }
+  ]
+}

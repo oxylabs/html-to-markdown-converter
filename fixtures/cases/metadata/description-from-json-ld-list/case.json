@@ -1,0 +1,24 @@
+{
+  "id": "description-from-json-ld-list",
+  "description": "A JSON-LD block that is a list gives the description of its first object that has one",
+  "tags": [
+    "metadata"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

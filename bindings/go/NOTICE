@@ -1,0 +1,15 @@
+html-to-markdown-converter (Go package)
+Copyright (c) 2026 Oxylabs
+
+This module uses github.com/ebitengine/purego, licensed under the Apache
+License, Version 2.0. Some of purego's files (its internal/fakecgo package,
+its ABI headers and wincallback.go) incorporate code from the Go project,
+licensed under the BSD-3-Clause license (Copyright The Go Authors).
+
+The main-content selection of llm mode in the underlying native library is
+derived from Readability (https://github.com/mozilla/readability), licensed
+under the Apache License, Version 2.0:
+
+Readability
+Copyright (c) 2010 Arc90 Inc
+Copyright (c) 2010-2026 Mozilla and Contributors

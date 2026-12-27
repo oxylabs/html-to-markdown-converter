@@ -1,0 +1,24 @@
+{
+  "id": "cookie-choice-list-with-button-removed",
+  "description": "A cookie-named list of checkboxes with a button is a consent banner and goes in llm mode: only checkboxes, each in a list item, make a checklist",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

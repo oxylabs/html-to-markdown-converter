@@ -1,0 +1,22 @@
+{
+  "id": "pre-code",
+  "description": "A pre becomes a fenced code block, its text kept as it is",
+  "tags": [
+    "code-blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

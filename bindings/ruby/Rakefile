@@ -1,0 +1,28 @@
+# frozen_string_literal: true
+
+require "rbconfig"
+require "tmpdir"
+
+ROOT = __dir__
+
+desc "Run the tests (HTM_LIBRARY_PATH names the C library unless the gem carries one)"
+task :test do
+  files = Dir.glob(File.join(ROOT, "test", "*_test.rb")).sort
+  code = "ARGV.each { require _1 }"
+  # Outside the repository, without a key: no .env file is found and no key is read.
+  env = { "OXYLABS_WEB_API_KEY" => nil }
+  Dir.mktmpdir("htm-ruby-test") do |dir|
+    sh(env, RbConfig.ruby, "-w", "-I", File.join(ROOT, "lib"), "-I", File.join(ROOT, "test"), "-e", code, *files,
+       chdir: dir)
+  end
+end
+
+namespace :native do
+  desc "Build the gem for PLATFORM with the C library at LIBRARY, into pkg/"
+  task :gem, [:platform, :library] do |_, args|
+    sh(RbConfig.ruby, File.join(ROOT, "ci", "build_gem.rb"), args.fetch(:platform), args.fetch(:library))
+    puts # the script prints the gem's path without a line end
+  end
+end
+
+task default: :test

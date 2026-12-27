@@ -1,0 +1,24 @@
+{
+  "id": "input-too-large",
+  "description": "Input larger than max_input_bytes is an error",
+  "tags": [
+    "limits"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "max_input_bytes": 10
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "error": "input_too_large"
+    },
+    "llm": {
+      "error": "input_too_large"
+    }
+  }
+}

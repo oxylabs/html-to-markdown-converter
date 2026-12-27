@@ -1,0 +1,22 @@
+{
+  "id": "zero-width-kept",
+  "description": "Zero-width characters are kept in full mode",
+  "tags": [
+    "whitespace"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": false,
+    "reasons": [
+      {
+        "code": "http_status",
+        "detail": "404"
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "2415"
+      }
+    ],
+    "verdict": "error_page",
+    "visible_text_chars": 2415
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

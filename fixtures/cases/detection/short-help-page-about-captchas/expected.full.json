@@ -1,0 +1,6 @@
+{
+  "signals": {
+    "verdict": "thin",
+    "refetch": false
+  }
+}

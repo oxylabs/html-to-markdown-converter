@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "reasons": [
+      {
+        "code": "error_page_title",
+        "detail": "the title names a server error status"
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "711"
+      }
+    ],
+    "refetch": false,
+    "verdict": "error_page",
+    "visible_text_chars": 711
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

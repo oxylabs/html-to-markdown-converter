@@ -1,0 +1,24 @@
+{
+  "id": "merged-cells-of-many-kinds",
+  "description": "Tables with merged cells of many kinds (tied ranks spanning rows, a header of two rows, a label spanning columns in the body, a title across the table, a row that is one cell) are cleaned HTML in both modes, the spans kept as rowspan and colspan",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "content-is-not-a-line-start",
+  "description": "Heading content follows the # marks, so line-start rules do not apply",
+  "tags": [
+    "headings"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

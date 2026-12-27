@@ -1,0 +1,100 @@
+[package]
+name = "html-to-markdown-converter"
+description = "Converts HTML to standard Markdown: by default the pure conversion library, with no I/O; features add the Oxylabs Web API client and the htm command with its MCP server."
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository = "https://github.com/oxylabs/html-to-markdown-converter"
+publish.workspace = true
+
+# The API documentation covers the Oxylabs Web API client, the command and the MCP server too.
+[package.metadata.docs.rs]
+features = ["cli"]
+
+# `idna_adapter` is not named in the code: it pins the IDNA back end of `url`; `ring` sets the
+# lowest release that `rustls` may use.
+[package.metadata.cargo-machete]
+ignored = ["idna_adapter", "ring"]
+
+[features]
+# Exposes single pipeline stages to the benchmarks; not part of the API.
+bench = []
+# JSON Schemas of the options and the result, for the committed schema files.
+schema = ["dep:schemars"]
+# The Oxylabs Web API client (the `fetch` module): re-fetches unusable pages and converts URLs.
+# The only network code.
+fetch = ["dep:log", "dep:ring", "dep:rustls", "dep:ureq"]
+# The `htm` command (the `cli` module and the `htm` binary) and the MCP server that `htm mcp` runs
+# (the `mcp` module).
+cli = ["fetch", "dep:clap", "dep:libc", "dep:rmcp", "dep:schemars", "dep:tokio"]
+
+[dependencies]
+chardetng.workspace = true
+clap = { workspace = true, optional = true }
+encoding_rs.workspace = true
+html5ever.workspace = true
+# Not used directly: pins the IDNA back end of `url` (see the workspace manifest).
+idna_adapter.workspace = true
+# Not used directly: with the `fetch` feature, it caps logging below `trace` in every program
+# that uses this crate. At `trace`, the HTTP library logs the raw bytes it sends, the key's
+# header included.
+log = { workspace = true, optional = true, features = ["max_level_debug", "release_max_level_debug"] }
+rmcp = { workspace = true, optional = true }
+# Not used directly: the lowest allowed release of the cryptography under rustls (see the
+# workspace manifest).
+ring = { workspace = true, optional = true }
+rustls = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+tokio = { workspace = true, optional = true }
+unicode-properties.workspace = true
+ureq = { workspace = true, optional = true }
+url.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true, optional = true }
+
+[dev-dependencies]
+comrak.workspace = true
+criterion.workspace = true
+fixture-runner = { workspace = true, features = ["convert"] }
+jsonschema.workspace = true
+libtest-mimic.workspace = true
+proptest.workspace = true
+socket2.workspace = true
+
+# Instruction counting runs on Linux only (under Valgrind).
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+gungraun.workspace = true
+
+# The `htm` command: `cargo install html-to-markdown-converter --features cli`.
+[[bin]]
+name = "htm"
+path = "src/bin/htm.rs"
+required-features = ["cli"]
+
+# One test per fixture case and mode, through libtest-mimic.
+[[test]]
+name = "conformance"
+harness = false
+
+# Wall-clock time per input and mode (criterion).
+[[bench]]
+name = "convert"
+harness = false
+
+# Peak heap per input and mode, from a counting allocator.
+[[bench]]
+name = "peak_heap"
+harness = false
+
+# Instruction counts under Valgrind, for the CI regression gate (Linux only).
+[[bench]]
+name = "instructions"
+harness = false
+
+[lints]
+workspace = true

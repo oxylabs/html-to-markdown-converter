@@ -1,0 +1,22 @@
+{
+  "id": "table-in-parts-with-tables-inside",
+  "description": "A table laid out in parts whose parts hold tables is one HTML table, with the header first and only the first part's header rows as its header; parts of different widths stay apart",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

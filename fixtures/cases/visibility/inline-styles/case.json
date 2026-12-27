@@ -1,0 +1,22 @@
+{
+  "id": "inline-styles",
+  "description": "display: none and visibility: hidden in an inline style drop an element; the last declaration wins",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "figure-named-like-boilerplate-kept",
+  "description": "A figure is content whatever its class says: its image and caption stay in llm mode; a share block named the same way still goes",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

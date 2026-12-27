@@ -1,0 +1,24 @@
+{
+  "id": "rowspan-zero-before-a-footer",
+  "description": "A cell with rowspan=\"0\" spans to the end of its own row group only, not into a later body or the footer",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

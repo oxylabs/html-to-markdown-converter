@@ -1,0 +1,160 @@
+name: Node packages
+
+# The Node.js package's native addon for every platform, each packed, installed and tested on its
+# own kind of machine. The jobs follow the CI of the napi-rs package template:
+# - Linux: all built with cargo-zigbuild (`-x`) on x64, so they hold LLVM's runtime and none of
+#   GCC's; glibc builds for glibc 2.34, the first from which no glibc code is linked in; tested
+#   on x64 and Arm64 runners in Node.js's Debian (`slim`) and Alpine images;
+# - macOS: both built on Apple silicon; tested there, Intel under Rosetta;
+# - Windows: both built on x64; tested on x64 and Arm64 runners.
+# Each build checks that the generated declarations match the committed ones. Tests run on the
+# oldest and the newest supported Node.js (22 and 26), through `ci/check_packages.mjs`, which
+# installs the packed tarballs and runs the test suite against them.
+#
+# Started by hand (for example before a release), and on a pull request that changes this
+# workflow or its scripts.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/npm.yml
+      - bindings/node/ci/**
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # Node.js 22 and later need macOS 11; Apple silicon starts there too.
+  MACOSX_DEPLOYMENT_TARGET: "11.0"
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, flags: "-x", glibc: "2.34" }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04, flags: "-x", glibc: "2.34" }
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, flags: "-x" }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04, flags: "-x" }
+          - { target: x86_64-apple-darwin, runner: macos-26, flags: "" }
+          - { target: aarch64-apple-darwin, runner: macos-26, flags: "" }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025, flags: "" }
+          - { target: aarch64-pc-windows-msvc, runner: windows-2025, flags: "" }
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain and the target
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        if: contains(matrix.target, 'linux')
+        with:
+          version: 0.15.2
+      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+        if: contains(matrix.target, 'linux')
+        with:
+          tool: cargo-zigbuild@0.24.0
+      - name: Install the build tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the addon
+        env:
+          TARGET: ${{ matrix.target }}
+          FLAGS: ${{ matrix.flags }}
+          GLIBC: ${{ matrix.glibc }}
+        # FLAGS is one fixed option from the matrix, or nothing; GLIBC the oldest glibc to support
+        # (a target suffix that cargo-zigbuild reads), or nothing.
+        run: npx napi build --platform --no-js --profile dist --target "$TARGET${GLIBC:+.$GLIBC}" ${FLAGS:+"$FLAGS"}
+      - name: Check that nothing of GCC's runtime is in the addon
+        if: contains(matrix.target, 'linux')
+        run: python3 ../python/ci/check_wheels.py native ./*.node
+      - name: Check that the generated declarations are committed as built
+        run: git diff --exit-code -- index.d.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: node-${{ matrix.target }}
+          path: bindings/node/*.node
+          if-no-files-found: error
+          retention-days: 7
+
+  test:
+    name: Test ${{ matrix.platform.target }} on Node.js ${{ matrix.node }}
+    needs: build
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "26"]
+        # Linux tests run in Node.js's Debian (slim) or Alpine image; the others on the runner,
+        # with Node.js for the platform's architecture.
+        platform:
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, image: slim }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, image: slim }
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, image: alpine }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, image: alpine }
+          - { target: x86_64-apple-darwin, runner: macos-26, arch: x64 }
+          - { target: aarch64-apple-darwin, runner: macos-26, arch: arm64 }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025, arch: x64 }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm, arch: arm64 }
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # On Linux the tests run in a container; this Node.js only prepares the packages.
+          node-version: ${{ matrix.platform.image && '26' || matrix.node }}
+          architecture: ${{ matrix.platform.arch }}
+      - name: Install the packaging tools and lay out the platform packages
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx napi create-npm-dirs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: node-${{ matrix.platform.target }}
+          path: bindings/node
+      - name: Test the installed packages
+        if: ${{ !matrix.platform.image }}
+        run: node ci/check_packages.mjs
+      - name: Test the installed packages in Node.js's image
+        if: ${{ matrix.platform.image }}
+        env:
+          IMAGE: ${{ matrix.platform.image }}
+          NODE: ${{ matrix.node }}
+        run: |
+          case "$NODE-$IMAGE" in
+            22-slim) image=node:22-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee ;;
+            26-slim) image=node:26-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc ;;
+            22-alpine) image=node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a ;;
+            26-alpine) image=node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 ;;
+          esac
+          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work/bindings/node "$image" \
+            node ci/check_packages.mjs

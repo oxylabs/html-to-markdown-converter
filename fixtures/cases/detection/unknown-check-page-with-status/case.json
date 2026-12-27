@@ -1,0 +1,26 @@
+{
+  "id": "unknown-check-page-with-status",
+  "description": "A verification page with none of the known markup is a challenge when the caller passes the 403 it got",
+  "tags": [
+    "detection"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "http_status": 403
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

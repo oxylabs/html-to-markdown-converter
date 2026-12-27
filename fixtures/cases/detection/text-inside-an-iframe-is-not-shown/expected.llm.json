@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "title": "Player",
+    "language": "en"
+  },
+  "signals": {
+    "refetch": true,
+    "verdict": "empty"
+  }
+}

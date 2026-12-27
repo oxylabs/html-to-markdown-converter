@@ -1,0 +1,53 @@
+Convert HTML to Markdown: by default only the page's main content (llm mode)
+
+Examples:
+  htm page.html                              the main content, as Markdown
+  htm page.html -o page.md                   the same, written to a file
+  htm page.html --mode full                  the whole page
+  curl -s URL | htm --url URL                piped HTML, its links made absolute
+  htm page.html --json                       the result as JSON, with blocked-page signals
+  htm https://sandbox.oxylabs.io/products/1  fetch a page through the Oxylabs Web API (optional)
+  htm mcp                                    run the MCP server for AI agents
+
+Usage: htm [OPTIONS] [INPUT]
+       htm <COMMAND>
+
+Commands:
+  mcp    Run the MCP server for AI agents (an MCP client starts it)
+  skill  Print the agent skill for the MCP server's tools
+  help   Print this message or the help of the given subcommand(s)
+
+Arguments:
+  [INPUT]  An HTML file, - for standard input, or a URL to fetch
+
+Options:
+  -m, --mode <MODE>     llm: the main content (default); full: the whole page
+  -o, --output <FILE>   Write to FILE instead of standard output (`-` is standard output)
+      --force           Replace the --output file if it exists
+  -u, --url <URL>       The page's address, to make its links absolute (and for --refetch)
+      --json            Print the whole result as JSON: Markdown, metadata, signals, warnings
+      --max-tokens <N>  Cut llm output to at most N tokens
+  -q, --quiet           Hide warnings (a failed refetch still shows)
+  -h, --help            Print help
+  -V, --version         Print version
+
+Output:
+      --links <HOW>   Links: keep, clean (no tracking or in-page links) or text [llm: clean, full: keep]
+      --images <HOW>  Images: keep, with_alt, alt (alt text only) or drop [llm: alt, full: keep]
+      --metadata      Start with YAML front matter: title, description, URL [llm default]
+      --no-metadata   Leave the front matter out [full default]
+
+Input:
+      --charset <LABEL>      The input's encoding, such as windows-1251 [default: detected]
+      --http-status <CODE>   The HTTP status you got for the page, to spot block pages
+      --max-input-bytes <N>  The largest input accepted, in bytes, at most 1 GiB [default: 32 MiB]
+      --max-depth <N>        The deepest nesting kept as structure, 1 to 1024 [default: 512]
+
+Oxylabs Web API (optional):
+      --refetch             Fetch the page (--url) again if the HTML is not its content
+      --js-render           Render JavaScript on every request
+      --location <CC>       Fetch from this country, such as DE
+      --max-requests <1-3>  The most requests per page [default: 3]
+
+Fetching needs OXYLABS_WEB_API_KEY, from the environment or a .env file; each request is paid.
+Exit codes: 0 success, 1 failure, 2 usage error.

@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "http_status",
+        "detail": "403"
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "39"
+      }
+    ],
+    "verdict": "access_denied",
+    "visible_text_chars": 39
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

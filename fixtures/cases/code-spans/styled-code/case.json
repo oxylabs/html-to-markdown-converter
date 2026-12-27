@@ -1,0 +1,22 @@
+{
+  "id": "styled-code",
+  "description": "Styles around a code span apply to it",
+  "tags": [
+    "code-spans"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

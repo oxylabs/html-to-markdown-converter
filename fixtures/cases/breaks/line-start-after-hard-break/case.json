@@ -1,0 +1,22 @@
+{
+  "id": "line-start-after-hard-break",
+  "description": "Line-start escaping applies again after a line break",
+  "tags": [
+    "breaks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

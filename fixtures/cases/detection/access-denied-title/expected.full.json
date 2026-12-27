@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "verdict": "access_denied",
+    "refetch": true,
+    "visible_text_chars": 134,
+    "reasons": [
+      {
+        "code": "access_denied_title",
+        "detail": "title contains \"access denied\""
+      },
+      {
+        "code": "access_denied_text",
+        "detail": "text contains \"you don't have permission to access\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "134"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

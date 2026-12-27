@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": false,
+    "reasons": [
+      {
+        "code": "error_page_title",
+        "detail": "title contains \"504 gateway time-out\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "26"
+      }
+    ],
+    "verdict": "error_page",
+    "visible_text_chars": 26
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

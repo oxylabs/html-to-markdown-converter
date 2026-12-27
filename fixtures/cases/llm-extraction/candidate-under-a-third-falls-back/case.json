@@ -1,0 +1,24 @@
+{
+  "id": "candidate-under-a-third-falls-back",
+  "description": "A candidate holding less than a third of the page's text is one part of a longer document: the whole page is kept",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

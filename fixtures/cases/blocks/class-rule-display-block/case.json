@@ -1,0 +1,24 @@
+{
+  "id": "class-rule-display-block",
+  "description": "An inline element with a class that a top-level rule of the page's style sheet shows as a block, and that no other rule displays otherwise, stands apart from the text it touches, as a word does, and stays in the line: its parent may lay it out in a row",
+  "tags": [
+    "blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

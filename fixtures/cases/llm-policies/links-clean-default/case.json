@@ -1,0 +1,22 @@
+{
+  "id": "links-clean-default",
+  "description": "llm removes tracking parameters and turns links to the same page into text; full keeps links as they are",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

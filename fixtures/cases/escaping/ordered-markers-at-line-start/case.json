@@ -1,0 +1,22 @@
+{
+  "id": "ordered-markers-at-line-start",
+  "description": "1 to 9 digits and . or ) at the start of a line are escaped when a space or the end of the line follows",
+  "tags": [
+    "escaping"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

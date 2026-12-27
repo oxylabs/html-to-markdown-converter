@@ -1,0 +1,22 @@
+{
+  "id": "item-text-like-markers",
+  "description": "Item text that would start a list or heading is escaped",
+  "tags": [
+    "lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

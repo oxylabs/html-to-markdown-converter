@@ -1,0 +1,24 @@
+{
+  "id": "max-tokens-zero-invalid",
+  "description": "max_tokens must be at least 1",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "max_tokens": 0
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "error": "invalid_option"
+    },
+    "llm": {
+      "error": "invalid_option"
+    }
+  }
+}

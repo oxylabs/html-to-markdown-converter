@@ -1,0 +1,22 @@
+{
+  "id": "term-formatting",
+  "description": "A term keeps its formatting inside the bold",
+  "tags": [
+    "definition-lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

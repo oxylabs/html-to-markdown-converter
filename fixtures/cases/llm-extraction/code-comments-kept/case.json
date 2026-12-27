@@ -1,0 +1,24 @@
+{
+  "id": "code-comments-kept",
+  "description": "llm mode keeps the comments in code blocks: a highlighter marks them with a `comment` class, which names a comments section elsewhere; a toolbar beside the code still goes",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+target/
+
+# Fuzzing corpora, crashes and coverage are local.
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/
+
+.DS_Store
+
+# Local secrets (the Oxylabs key); never committed.
+.env
+
+# Python virtual environments and build output of the Python package.
+.venv/
+__pycache__/
+.pytest_cache/
+/bindings/python/python/html_to_markdown_converter/*.so
+/bindings/python/python/html_to_markdown_converter/*.pyd
+
+# The Node.js package's dependencies, built and downloaded addons, and per-platform package directories.
+/bindings/node/node_modules/
+/bindings/node/*.node
+/bindings/node/artifacts/
+/bindings/node/npm/
+
+# Release files downloaded from CI for publishing.
+/dist/
+
+# .NET build and package outputs.
+/bindings/dotnet/**/bin/
+/bindings/dotnet/**/obj/
+/bindings/dotnet/**/*.nupkg
+/bindings/dotnet/**/*.snupkg
+/bindings/dotnet/src/Oxylabs.HtmlToMarkdownConverter/runtimes/
+/bindings/dotnet/pack/
+
+# Java build outputs and staged native libraries.
+/bindings/java/target/
+/bindings/java/native/
+
+# The Ruby gem's build outputs, test files and platform libraries.
+/bindings/ruby/tmp/
+/bindings/ruby/pkg/
+/bindings/ruby/lib/html_to_markdown_converter/native/
+/bindings/ruby/*.gem
+
+# PHP package: dev dependencies, local native libraries, test caches and scratch files.
+/bindings/php/vendor/
+/bindings/php/lib/
+/bindings/php/.phpunit.cache/
+/bindings/php/tmp/

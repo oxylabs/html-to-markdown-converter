@@ -1,0 +1,24 @@
+{
+  "id": "description-meta",
+  "description": "The description meta tag is the description, matched ignoring case",
+  "tags": [
+    "metadata"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

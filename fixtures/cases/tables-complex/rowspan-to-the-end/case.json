@@ -1,0 +1,24 @@
+{
+  "id": "rowspan-to-the-end",
+  "description": "A cell with rowspan=\"0\" spans to the end of its row group; the HTML table writes the number of rows it spans, so no cell moves to another column",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

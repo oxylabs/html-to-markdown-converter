@@ -1,0 +1,22 @@
+{
+  "id": "markers-before-hard-break",
+  "description": "Markers followed by a line break's backslash start nothing, so they stay as they are",
+  "tags": [
+    "breaks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

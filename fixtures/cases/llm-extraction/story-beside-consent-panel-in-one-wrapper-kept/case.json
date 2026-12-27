@@ -1,0 +1,24 @@
+{
+  "id": "story-beside-consent-panel-in-one-wrapper-kept",
+  "description": "A consent panel that shares a wrapper with a shorter story: llm mode keeps the story",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

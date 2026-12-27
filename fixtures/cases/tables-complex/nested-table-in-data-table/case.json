@@ -1,0 +1,24 @@
+{
+  "id": "nested-table-in-data-table",
+  "description": "A data table holding a table (it has header cells or a caption) is cleaned HTML, the inner table written in its cell; a table that holds a table stays layout without header cells or a caption, or when a cell holds a code block",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

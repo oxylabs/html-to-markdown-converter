@@ -1,0 +1,22 @@
+{
+  "id": "syntaxhighlighter-brush",
+  "description": "SyntaxHighlighter and MDN: brush: X in the class",
+  "tags": [
+    "code-blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

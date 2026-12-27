@@ -1,0 +1,22 @@
+{
+  "id": "byte-order-mark-before-first-text",
+  "description": "U+FEFF before the document's first text is dropped, so line-start escaping sees the first character; llm mode drops it everywhere",
+  "tags": [
+    "whitespace"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

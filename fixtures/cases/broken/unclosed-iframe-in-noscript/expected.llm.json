@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "title": "Reading and writing",
+    "language": "en"
+  },
+  "signals": {
+    "refetch": false,
+    "verdict": "thin"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": false,
+    "reasons": [
+      {
+        "code": "error_page_title",
+        "detail": "title contains \"404 not found\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "19"
+      }
+    ],
+    "verdict": "error_page",
+    "visible_text_chars": 19
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

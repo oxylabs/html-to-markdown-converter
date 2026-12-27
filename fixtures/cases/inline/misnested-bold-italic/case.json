@@ -1,0 +1,22 @@
+{
+  "id": "misnested-bold-italic",
+  "description": "Misnested bold and italic, repaired by the parser, nest the longer span outside",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

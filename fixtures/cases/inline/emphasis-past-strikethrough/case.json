@@ -1,0 +1,22 @@
+{
+  "id": "emphasis-past-strikethrough",
+  "description": "Renderers with strikethrough look past ~~ around a run of *, so emphasis that would end between ~~ and a letter is dropped",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

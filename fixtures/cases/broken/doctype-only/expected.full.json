@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "title": null,
+    "description": null
+  },
+  "signals": {
+    "verdict": "empty",
+    "refetch": true
+  }
+}

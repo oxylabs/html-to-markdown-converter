@@ -1,0 +1,7 @@
+{
+  "warnings": [
+    {
+      "code": "depth_limit_flattened"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "depth-flattened",
+  "description": "Content deeper than max_depth joins its deepest kept ancestor, with a warning",
+  "tags": [
+    "limits"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "max_depth": 4
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

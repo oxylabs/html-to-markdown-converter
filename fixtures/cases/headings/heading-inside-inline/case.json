@@ -1,0 +1,22 @@
+{
+  "id": "heading-inside-inline",
+  "description": "Styles around a heading carry into it",
+  "tags": [
+    "headings"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

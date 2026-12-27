@@ -1,0 +1,5 @@
+# The tools that build the wheels: maturin, and on Linux zig (from the ziglang package) for
+# linking with LLVM's runtime instead of GCC's. Pinned with hashes; regenerate with the command
+# at the top of requirements-build.txt.
+maturin==1.16.0
+ziglang==0.15.2 ; sys_platform == "linux"

@@ -1,0 +1,14 @@
+{
+  "signals": {
+    "refetch": true,
+    "verdict": "empty"
+  },
+  "warnings": [
+    {
+      "code": "frameset_ignored"
+    },
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

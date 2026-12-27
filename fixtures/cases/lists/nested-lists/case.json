@@ -1,0 +1,22 @@
+{
+  "id": "nested-lists",
+  "description": "A nested list is indented by the width of its item's marker",
+  "tags": [
+    "lists"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "reasons": [
+      {
+        "code": "challenge_title",
+        "detail": "title contains \"human verification\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"verify you are human\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "61"
+      }
+    ],
+    "refetch": true,
+    "verdict": "challenge",
+    "visible_text_chars": 61
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

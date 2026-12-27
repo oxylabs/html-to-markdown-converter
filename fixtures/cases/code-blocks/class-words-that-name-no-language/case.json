@@ -1,0 +1,24 @@
+{
+  "id": "class-words-that-name-no-language",
+  "description": "Classes that start like a highlighter's but are not its pair (highlight-X without notranslate, a value starting with a dash) name no language, so the fence has none",
+  "tags": [
+    "code-blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

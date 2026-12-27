@@ -1,0 +1,24 @@
+{
+  "id": "aria-hidden-copy-of-screen-reader-text-kept",
+  "description": "A visual copy hidden from assistive technology that says what its screen-reader-only sibling says stays in llm mode; an icon with no such sibling still goes",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

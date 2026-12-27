@@ -1,0 +1,22 @@
+{
+  "id": "alignment",
+  "description": "full mode writes column alignment from align or text-align",
+  "tags": [
+    "tables"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

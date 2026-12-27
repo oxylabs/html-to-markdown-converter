@@ -1,0 +1,24 @@
+{
+  "id": "panels-right-after-their-control-kept",
+  "description": "Closed answers and tabs that no aria-controls names stay in both modes when their control is right before them, when they are tab panels or when a details element holds them; in llm mode each answer keeps its question, the open one too",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

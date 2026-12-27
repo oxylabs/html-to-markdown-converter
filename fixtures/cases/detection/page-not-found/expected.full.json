@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "verdict": "error_page",
+    "refetch": false,
+    "visible_text_chars": 102,
+    "reasons": [
+      {
+        "code": "error_page_title",
+        "detail": "title contains \"page not found\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "102"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

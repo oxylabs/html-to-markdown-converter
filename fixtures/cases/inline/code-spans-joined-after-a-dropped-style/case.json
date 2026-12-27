@@ -1,0 +1,22 @@
+{
+  "id": "code-spans-joined-after-a-dropped-style",
+  "description": "Code spans that a dropped style leaves side by side become one",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "hentry-posts-kept",
+  "description": "Posts marked as hAtom entries (class hentry), as blog themes mark them, are handled like articles: on an index of full posts every post stays in llm mode",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

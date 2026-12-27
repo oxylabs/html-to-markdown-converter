@@ -1,0 +1,22 @@
+{
+  "id": "empty-heading-dropped",
+  "description": "A heading without content is dropped",
+  "tags": [
+    "headings"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

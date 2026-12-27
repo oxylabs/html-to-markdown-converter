@@ -1,0 +1,7 @@
+<!doctype html>
+<html><head><title>Sorted arrays</title></head><body><main>
+<h1>Why is a sorted array faster?</h1>
+<div class="votes"><button aria-label="Up vote"></button><div class="popover" role="tooltip">This question shows research effort; it is useful and clear</div><span>27,000</span></div>
+<p>Processing a sorted array is faster than processing an unsorted one, because the branch predictor guesses right almost every time.</p>
+<p>With random data the guesses fail half of the time, and each wrong guess costs a pipeline flush of many cycles.</p>
+</main></body></html>

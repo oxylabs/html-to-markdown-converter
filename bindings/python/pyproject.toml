@@ -1,0 +1,76 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "html-to-markdown-converter"
+description = "Convert HTML to Markdown: the main content for language models, or the whole page."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "THIRD-PARTY-NOTICES.md"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Free Threading :: 3 - Stable",
+    "Programming Language :: Rust",
+    "Topic :: Text Processing :: Markup :: HTML",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/oxylabs/html-to-markdown-converter"
+Issues = "https://github.com/oxylabs/html-to-markdown-converter/issues"
+
+[project.scripts]
+htm = "html_to_markdown_converter._cli:main"
+# The package's own name, so that `uvx html-to-markdown-converter mcp` starts the MCP server.
+html-to-markdown-converter = "html_to_markdown_converter._cli:main"
+
+[tool.maturin]
+python-source = "python"
+module-name = "html_to_markdown_converter._native"
+exclude = ["**/__pycache__/**"]
+
+# No software bill of materials in the wheels: maturin's lists every crate of the lock file,
+# also those no build uses. THIRD-PARTY-NOTICES.md lists what ships.
+[tool.maturin.sbom]
+rust = false
+auditwheel = false
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # Pyflakes
+    "I",       # isort
+    "D",       # pydocstyle
+    "S",       # bandit
+    "B",       # bugbear
+    "ARG", "C4", "ISC", "FA", "FBT", "Q", "BLE", "PT",
+    "ANN",     # annotations
+    "PLR",     # Pylint refactor
+    "UP",      # pyupgrade
+]
+ignore = [
+    "D203",  # Contradicts D211.
+    "D213",  # Contradicts D212.
+    "D100",  # Modules: the package documents itself in __init__.
+    "D104",
+    "PLR0913",  # The converter's options are keyword arguments.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "S101", "S603", "ANN", "PLR2004", "FBT"]
+# Reading binary formats compares with their numeric constants.
+"ci/*" = ["S603", "S607", "PLR2004", "PLR0911"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.mypy]
+strict = true
+files = ["python", "ci"]

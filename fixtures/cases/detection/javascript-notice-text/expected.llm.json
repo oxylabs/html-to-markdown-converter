@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "js_shell_text",
+        "detail": "text contains \"enable javascript\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "43"
+      }
+    ],
+    "verdict": "js_shell",
+    "visible_text_chars": 43
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

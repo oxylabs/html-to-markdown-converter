@@ -1,0 +1,22 @@
+{
+  "id": "unclosed-textarea",
+  "description": "An unclosed textarea holds the rest of the input",
+  "tags": [
+    "forms"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

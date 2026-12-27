@@ -1,0 +1,38 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "challenge_markup",
+        "detail": "an element's id or class contains \"captcha\""
+      },
+      {
+        "code": "challenge_source",
+        "detail": "a script or frame source contains \"captcha\""
+      },
+      {
+        "code": "challenge_form",
+        "detail": "a form action contains \"captcha\""
+      },
+      {
+        "code": "challenge_title",
+        "detail": "title contains \"security check\""
+      },
+      {
+        "code": "challenge_text",
+        "detail": "text contains \"are you a robot\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "61"
+      }
+    ],
+    "verdict": "challenge",
+    "visible_text_chars": 61
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "warnings": [
+    {
+      "code": "content_unusable"
+    },
+    {
+      "code": "unsafe_url_removed",
+      "count": 2
+    }
+  ]
+}

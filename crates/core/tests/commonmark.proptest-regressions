@@ -1,0 +1,11 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 46d0123f73f23de0240ca4da62bb0608192f8da531a4dc133e77b179ce0f4fe0 # shrinks to blocks = [Quote([Quote([Table(false, [[[], []], [[Text("\\")]]])])])]
+cc 5edb3919662c93403b16e982664542e6b6513f930516ccde2f0174fb8fd33635 # shrinks to blocks = [Quote([Quote([Table(false, [[[Element("b", [Text("\u{2028}")])], []], [[Element("b", [Element("b", [Autolink(("https://ex.com/p?q=1", Some("https://ex.com/p?q=1")))])])]]])])])]
+cc 9ded68753ddf43a167613097402cb803deeb35016c9ed7557428c5116458e12e # shrinks to blocks = [Quote([Table(false, [[[], [Element("b", [Link(("https://ex.com/x", Some("https://ex.com/x")), None, [Autolink(("https://ex.com/p?q=1", Some("https://ex.com/p?q=1")))])]), Element("i", [Text("\\"), LineBreak, Element("b", [Text("\\")])])]]])])]
+cc 06793ac839c6d46ccdabb72bf865ef1b652424a9dff4ec4b5b3658abf4d1e096 # shrinks to blocks = [Quote([Quote([Table(false, [[[], []], [[Element("b", [Element("b", [Text("\\")])]), Element("i", [Autolink(("https://ex.com/p?q=1", Some("https://ex.com/p?q=1")))]), Element("i", [LineBreak, Element("b", [Text("\\")])])]]])])])]
+cc f8e8226c2ab3c31cc8f23eb81d0b5efe9767f56ce56324906364c11e90014e2d # shrinks to blocks = [Quote([Table(false, [[[], [Element("i", [Image(("/i.png", Some("https://ex.com/i.png")), "", None)]), Element("b", [Text("\\")]), Element("b", [Element("i", [LineBreak, Text("\\")])])]]])])]

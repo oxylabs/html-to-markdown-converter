@@ -1,0 +1,24 @@
+{
+  "id": "breadcrumb-with-byline-kept",
+  "description": "llm mode keeps a breadcrumb trail that holds the author or the date",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

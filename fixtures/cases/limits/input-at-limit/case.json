@@ -1,0 +1,24 @@
+{
+  "id": "input-at-limit",
+  "description": "Input exactly at max_input_bytes converts",
+  "tags": [
+    "limits"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "max_input_bytes": 14
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

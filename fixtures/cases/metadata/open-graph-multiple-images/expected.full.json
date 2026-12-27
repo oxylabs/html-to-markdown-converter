@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "open_graph": {
+      "og:image": [
+        "https://example.com/a.png",
+        "https://example.com/b.png",
+        "https://example.com/a.png"
+      ],
+      "og:image:width": [
+        "800"
+      ]
+    }
+  }
+}

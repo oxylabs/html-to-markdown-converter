@@ -1,0 +1,22 @@
+{
+  "id": "custom-element-transparent",
+  "description": "Custom elements are transparent",
+  "tags": [
+    "blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

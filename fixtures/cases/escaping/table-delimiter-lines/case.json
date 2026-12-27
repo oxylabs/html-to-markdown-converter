@@ -1,0 +1,22 @@
+{
+  "id": "table-delimiter-lines",
+  "description": "A last line that could be the delimiter row of a pipe table has its first character escaped",
+  "tags": [
+    "escaping"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

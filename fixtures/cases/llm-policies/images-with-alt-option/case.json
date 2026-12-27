@@ -1,0 +1,24 @@
+{
+  "id": "images-with-alt-option",
+  "description": "images: with_alt keeps images that have alt text, in either mode",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "images": "with_alt"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

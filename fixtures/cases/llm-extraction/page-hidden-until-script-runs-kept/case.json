@@ -1,0 +1,24 @@
+{
+  "id": "page-hidden-until-script-runs-kept",
+  "description": "A wrapper the stylesheet hides by its id stays in llm mode when it holds most of the page's text, as when a script shows it once the page has loaded",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

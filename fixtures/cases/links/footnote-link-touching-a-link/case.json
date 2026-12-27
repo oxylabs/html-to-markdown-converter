@@ -1,0 +1,22 @@
+{
+  "id": "footnote-link-touching-a-link",
+  "description": "A footnote mark, a raised or lowered link, stays on the link it touches; other touching links are separated by a space",
+  "tags": [
+    "links"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

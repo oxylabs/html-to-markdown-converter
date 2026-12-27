@@ -1,0 +1,22 @@
+{
+  "id": "math-control-characters",
+  "description": "Control characters in TeX are dropped, as in all code",
+  "tags": [
+    "math"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

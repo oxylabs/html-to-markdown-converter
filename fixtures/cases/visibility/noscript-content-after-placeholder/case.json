@@ -1,0 +1,24 @@
+{
+  "id": "noscript-content-after-placeholder",
+  "description": "A noscript right after an empty placeholder is shown, as a visitor without JavaScript sees it, in both modes; notices about JavaScript and frames are not",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

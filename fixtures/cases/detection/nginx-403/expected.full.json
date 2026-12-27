@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "access_denied_title",
+        "detail": "title contains \"403 forbidden\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "19"
+      }
+    ],
+    "verdict": "access_denied",
+    "visible_text_chars": 19
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

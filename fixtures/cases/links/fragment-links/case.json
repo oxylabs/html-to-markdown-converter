@@ -1,0 +1,24 @@
+{
+  "id": "fragment-links",
+  "description": "Fragment-only links are kept as written in full mode, not resolved; llm mode's clean links write them as their text",
+  "tags": [
+    "links"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

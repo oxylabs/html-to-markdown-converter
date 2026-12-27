@@ -1,0 +1,25 @@
+{
+  "id": "header-off-option",
+  "description": "metadata_header: false leaves the header out of llm output",
+  "tags": [
+    "llm-policies"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false,
+    "url": "https://ex.com/news/wing"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "empty-code-dropped",
+  "description": "An empty code element is dropped, and whitespace inside joins the text",
+  "tags": [
+    "code-spans"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

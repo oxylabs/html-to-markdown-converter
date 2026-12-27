@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "reasons": [
+      {
+        "code": "access_denied_text",
+        "detail": "text contains \"isn't available in your region\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "44"
+      }
+    ],
+    "refetch": true,
+    "verdict": "access_denied",
+    "visible_text_chars": 44
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "aria-hidden-copy-with-style-source-kept",
+  "description": "A visual copy hidden from assistive technology still reads as its parent's aria-label when it holds style or script source, in HTML or SVG: that source is not text, so the copy stays in llm mode",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "quote-text-escaped",
+  "description": "Text in a quote is escaped at the start of its lines",
+  "tags": [
+    "blockquotes"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><title>Retry a request</title></head><body><main>
+<h1>Retry a request</h1>
+<p>Wait a little longer after each failed attempt, so a busy server has time to recover before the next request arrives.</p>
+<pre><code class="language-js"><span class="token keyword">let</span> delay <span class="token operator">=</span> <span class="token number">100</span><span class="token punctuation">;</span> <span class="token comment">// milliseconds before the first retry</span>
+<span class="token comment">/* Double the delay after each failure,
+   up to a ceiling of ten seconds. */</span>
+delay <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span>delay <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">10000</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code><div class="code-toolbar"><span class="code-language">javascript</span><button class="copy-button">Copy</button></div></pre>
+<p>Inline code keeps its comments too: <code><span class="comment"># retries</span></code> is a shell comment.</p>
+<p>Stop after five attempts and report the last error to the caller.</p>
+</main></body></html>

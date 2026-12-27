@@ -1,0 +1,22 @@
+{
+  "id": "streamed-segment-in-a-template",
+  "description": "A streamed segment written as <template id=\"S:0\"> fills its boundary with the template's contents, as a segment written as a hidden div does",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

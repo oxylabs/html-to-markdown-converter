@@ -1,0 +1,22 @@
+{
+  "id": "alt-text-apart-from-words",
+  "description": "An image's alt text that would join a word next to it, or ends a sentence before one, stands apart from it, as the image does; alt text of one character, such as a drop cap, stays in its word",
+  "tags": [
+    "images"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

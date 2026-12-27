@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "json_ld": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Two  spaces",
+        "wordCount": 1.5
+      },
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "warnings": []
+}

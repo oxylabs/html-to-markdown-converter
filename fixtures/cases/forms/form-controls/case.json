@@ -1,0 +1,22 @@
+{
+  "id": "form-controls",
+  "description": "Forms are containers; inputs, selects and datalists show nothing; a textarea is a code block; a button its text",
+  "tags": [
+    "forms"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

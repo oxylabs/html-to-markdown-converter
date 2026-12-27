@@ -1,0 +1,22 @@
+{
+  "id": "nested-tables",
+  "description": "A table nested in a data table's cell is written there as cleaned HTML, on lines of its own; a nested table with no content is dropped, and its caption stays as text",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

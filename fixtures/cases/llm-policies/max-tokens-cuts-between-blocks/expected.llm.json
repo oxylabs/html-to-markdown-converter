@@ -1,0 +1,9 @@
+{
+  "tokenizer": "estimate-v1",
+  "truncated": true,
+  "warnings": [
+    {
+      "code": "truncated"
+    }
+  ]
+}

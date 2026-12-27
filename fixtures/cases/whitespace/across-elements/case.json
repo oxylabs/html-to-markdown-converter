@@ -1,0 +1,22 @@
+{
+  "id": "across-elements",
+  "description": "Whitespace runs that cross element boundaries collapse to one space",
+  "tags": [
+    "whitespace"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

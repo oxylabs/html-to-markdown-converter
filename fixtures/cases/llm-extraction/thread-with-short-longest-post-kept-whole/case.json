@@ -1,0 +1,24 @@
+{
+  "id": "thread-with-short-longest-post-kept-whole",
+  "description": "A thread of similar posts, the longest under a third of the page, is the content: llm mode keeps the thread instead of the whole page",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "whitespace-only-input",
+  "description": "Input of only whitespace gives empty Markdown",
+  "tags": [
+    "blocks"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+module HtmlToMarkdownConverter
+  VERSION: String
+
+  type mode = :llm | :full | "llm" | "full"
+  type links = :keep | :clean | :text | "keep" | "clean" | "text"
+  type images = :keep | :with_alt | :alt | :drop | "keep" | "with_alt" | "alt" | "drop"
+
+  def self?.convert: (String html, ?mode: mode?, ?url: String?, ?charset: String?, ?http_status: Integer?,
+                     ?links: links?, ?images: images?, ?metadata_header: bool?, ?max_tokens: Integer?,
+                     ?max_input_bytes: Integer?, ?max_depth: Integer?, ?refetch: bool?, ?js_render: bool?,
+                     ?location: String?, ?max_requests: Integer?, ?api_key: String?) -> Result
+
+  def self?.convert_bytes: (String html, ?mode: mode?, ?url: String?, ?charset: String?, ?http_status: Integer?,
+                           ?links: links?, ?images: images?, ?metadata_header: bool?, ?max_tokens: Integer?,
+                           ?max_input_bytes: Integer?, ?max_depth: Integer?, ?refetch: bool?, ?js_render: bool?,
+                           ?location: String?, ?max_requests: Integer?, ?api_key: String?) -> Result
+
+  def self?.convert_url: (String url, ?mode: mode?, ?links: links?, ?images: images?, ?metadata_header: bool?,
+                         ?max_tokens: Integer?, ?max_input_bytes: Integer?, ?max_depth: Integer?,
+                         ?js_render: bool?, ?location: String?, ?max_requests: Integer?, ?api_key: String?) -> Result
+
+  class Result < Data
+    attr_reader markdown: String
+    attr_reader mode: :llm | :full
+    attr_reader metadata: Metadata
+    attr_reader signals: Signals
+    attr_reader warnings: Array[Warning]
+    attr_reader token_count: Integer?
+    attr_reader tokenizer: String?
+    attr_reader truncated: bool
+    attr_reader source: Source
+    attr_reader schema_version: Integer
+
+    def self.new: (markdown: String, mode: :llm | :full, metadata: Metadata, signals: Signals,
+                    warnings: Array[Warning], token_count: Integer?, tokenizer: String?, truncated: bool,
+                    source: Source, schema_version: Integer) -> instance
+    def to_s: () -> String
+    def truncated?: () -> bool
+    def to_h: () -> Hash[Symbol, untyped]
+            | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+    def to_json: (*untyped) -> String
+    def marshal_dump: () -> [Array[untyped], String?]
+    def marshal_load: ([Array[untyped], String?]) -> void
+
+    class Metadata < Data
+      attr_reader title: String?
+      attr_reader description: String?
+      attr_reader language: String?
+      attr_reader canonical_url: String?
+      attr_reader url: String?
+      attr_reader open_graph: Hash[String, Array[String]]
+      attr_reader json_ld: Array[String]
+
+      def self.new: (title: String?, description: String?, language: String?, canonical_url: String?, url: String?,
+                      open_graph: Hash[String, Array[String]], json_ld: Array[String]) -> instance
+      def to_h: () -> Hash[Symbol, untyped]
+              | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+      def to_json: (*untyped) -> String
+    end
+
+    class Signals < Data
+      attr_reader verdict: :ok | :thin | :empty | :js_shell | :challenge | :access_denied | :rate_limited | :error_page
+      attr_reader refetch: bool
+      attr_reader visible_text_chars: Integer
+      attr_reader reasons: Array[Reason]
+
+      def refetch?: () -> bool
+
+      def self.new: (verdict: :ok | :thin | :empty | :js_shell | :challenge | :access_denied | :rate_limited | :error_page,
+                      refetch: bool, visible_text_chars: Integer, reasons: Array[Reason]) -> instance
+      def to_h: () -> Hash[Symbol, untyped]
+              | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+      def to_json: (*untyped) -> String
+    end
+
+    class Reason < Data
+      attr_reader code: Symbol
+      attr_reader detail: String
+
+      def self.new: (code: Symbol, detail: String) -> instance
+      def to_h: () -> Hash[Symbol, untyped]
+              | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+      def to_json: (*untyped) -> String
+    end
+
+    class Warning < Data
+      attr_reader code: Symbol
+      attr_reader message: String
+      attr_reader count: Integer
+
+      def self.new: (code: Symbol, message: String, count: Integer) -> instance
+      def to_h: () -> Hash[Symbol, untyped]
+              | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+      def to_json: (*untyped) -> String
+    end
+
+    class Source < Data
+      attr_reader kind: :input | :oxylabs
+      attr_reader final_url: String?
+      attr_reader request_id: String?
+      attr_reader requests: Integer
+
+      def self.new: (kind: :input | :oxylabs, final_url: String?, request_id: String?, requests: Integer) -> instance
+      def to_h: () -> Hash[Symbol, untyped]
+              | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+      def to_json: (*untyped) -> String
+    end
+  end
+
+  class Error < StandardError
+    CODE: String?
+
+    attr_reader code: String?
+    attr_reader http_status: Integer?
+
+    def initialize: (?String? message, ?code: String?, ?http_status: Integer?) -> void
+  end
+
+  class InvalidOptionError < Error
+    CODE: String
+  end
+
+  class InputTooLargeError < Error
+    CODE: String
+  end
+
+  class BinaryInputError < Error
+    CODE: String
+  end
+
+  class InvalidUrlError < Error
+    CODE: String
+  end
+
+  class OxylabsApiError < Error
+    CODE: String
+  end
+
+  class OxylabsTimeoutError < Error
+    CODE: String
+  end
+
+  class NetworkError < Error
+    CODE: String
+  end
+
+  class FallbackNotConfiguredError < Error
+    CODE: String
+  end
+
+  class RequestLimitReachedError < Error
+    CODE: String
+  end
+
+  class InternalError < Error
+    CODE: String
+  end
+
+  class InvalidArgumentError < Error
+    CODE: String
+  end
+
+  class LibraryError < StandardError
+  end
+end

@@ -1,0 +1,22 @@
+[package]
+name = "html-to-markdown-converter-ffi-core"
+description = "Shared Rust implementation of the converter's C and JNI interfaces."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "htm_ffi_core"
+doctest = false
+doc = false
+
+[dependencies]
+html-to-markdown-converter = { workspace = true, features = ["fetch"] }
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+simdutf8.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,31 @@
+[package]
+name = "html-to-markdown-converter-node"
+description = "The native addon of the Node.js package."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# `napi-build` is used by `build.rs`, which cargo-machete does not read.
+[package.metadata.cargo-machete]
+ignored = ["napi-build"]
+
+[lib]
+crate-type = ["cdylib"]
+# An addon links against the Node.js that loads it, so it has no test binary; the Node.js tests
+# exercise it.
+test = false
+doctest = false
+
+[dependencies]
+html-to-markdown-converter = { workspace = true, features = ["cli"] }
+napi = { workspace = true, features = ["serde-json"] }
+napi-derive.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+napi-build.workspace = true
+
+[lints]
+workspace = true

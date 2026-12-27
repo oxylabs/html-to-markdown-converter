@@ -1,0 +1,24 @@
+{
+  "id": "closed-dialog-hidden-by-style-stays-hidden",
+  "description": "A closed dialog is hidden whatever its style: one hidden by its own style too is not shown as the page's main content, even when it holds nearly all the page's text",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

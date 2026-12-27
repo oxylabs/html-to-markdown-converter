@@ -1,0 +1,24 @@
+{
+  "id": "widget-named-content-kept",
+  "description": "A block whose class says widget is content like any other in llm mode (component frameworks name every block so); a sidebar still goes",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

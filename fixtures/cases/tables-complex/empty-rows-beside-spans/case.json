@@ -1,0 +1,22 @@
+{
+  "id": "empty-rows-beside-spans",
+  "description": "Rows of empty cells go from a table with merged cells, unless a cell above spans into them",
+  "tags": [
+    "tables-complex"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "unreadable-span-loses-its-style",
+  "description": "A span that CommonMark could not read as one keeps its text without the style",
+  "tags": [
+    "inline"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

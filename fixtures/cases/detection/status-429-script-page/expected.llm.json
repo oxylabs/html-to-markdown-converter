@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "http_status",
+        "detail": "429"
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "0"
+      }
+    ],
+    "verdict": "rate_limited",
+    "visible_text_chars": 0
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

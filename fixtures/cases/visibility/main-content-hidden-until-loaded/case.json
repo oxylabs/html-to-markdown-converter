@@ -1,0 +1,24 @@
+{
+  "id": "main-content-hidden-until-loaded",
+  "description": "An element hidden by its own style that holds nearly all the page's text (more than 90%), and at least 500 characters, as text rather than links or a form, is shown: a page that a script shows once loaded hides its content that way. A smaller hidden element stays hidden",
+  "tags": [
+    "visibility"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

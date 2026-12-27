@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "verdict": "error_page",
+    "refetch": false,
+    "visible_text_chars": 103,
+    "reasons": [
+      {
+        "code": "error_page_title",
+        "detail": "title contains \"500 internal server error\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "103"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

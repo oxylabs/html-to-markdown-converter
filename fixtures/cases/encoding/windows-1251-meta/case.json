@@ -1,0 +1,22 @@
+{
+  "id": "windows-1251-meta",
+  "description": "A meta charset declares windows-1251",
+  "tags": [
+    "encoding"
+  ],
+  "input": "input.html",
+  "input_kind": "bytes",
+  "options": {},
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

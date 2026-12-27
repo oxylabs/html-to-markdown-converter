@@ -1,0 +1,715 @@
+name: Go, .NET, Java, Ruby and PHP packages
+
+# The C library and the Java package's library for every platform, and the Go, .NET, Java, Ruby
+# and PHP packages tested against them, each on its own kind of machine (on Windows with
+# Microsoft Defender's real-time scanning on), then made as published and installed from that
+# form. The CI workflow (ci.yml) tests these packages on Linux x64 on every pull request.
+#
+# Started by hand (for example before a release), and on a pull request that changes this
+# workflow or the packages' CI scripts.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/packages.yml
+      - .github/scripts/**
+      - bindings/go/ci/**
+      - bindings/dotnet/ci/**
+      - bindings/java/ci/**
+      - bindings/ruby/ci/**
+      - bindings/php/ci/**
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+# Every job has a time limit so a hung runner cannot run for hours.
+jobs:
+  # The C library and the Java package's library (htmjni, which contains it) for every platform,
+  # built as the "Python wheels" and "Node packages" workflows build theirs (without a cache, as
+  # they are published), checked, and uploaded.
+  # - Linux: linked by zig (cargo-zigbuild) on a runner of the same architecture, glibc builds
+  #   for glibc 2.34; musl needs `-crt-static` off to build a shared library;
+  # - macOS: both built on Apple silicon;
+  # - Windows: both built on x64 with MSVC, the C runtime linked dynamically as in the other
+  #   packages (htm.dll needs the Visual C++ Redistributable); no C runtime object or allocation
+  #   crosses the interface.
+  ffi-artifacts:
+    name: C library ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, glibc: "2.34" }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, glibc: "2.34" }
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, rustflags: "-C target-feature=-crt-static" }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, rustflags: "-C target-feature=-crt-static" }
+          - { target: x86_64-apple-darwin, runner: macos-26, macos: "10.12" }
+          - { target: aarch64-apple-darwin, runner: macos-26, macos: "11.0" }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025 }
+          - { target: aarch64-pc-windows-msvc, runner: windows-2025 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+      # Only the C library is built in this job, so the flags reach no other package.
+      RUSTFLAGS: ${{ matrix.rustflags }}
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.macos }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain and the target
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        if: contains(matrix.target, 'linux')
+        with:
+          version: 0.15.2
+      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+        if: contains(matrix.target, 'linux')
+        with:
+          tool: cargo-zigbuild@0.24.0
+      - name: Build the library (Linux, with zig)
+        if: contains(matrix.target, 'linux')
+        env:
+          GLIBC: ${{ matrix.glibc }}
+        # GLIBC is the oldest glibc to support (a target suffix that cargo-zigbuild reads), or
+        # nothing.
+        run: cargo zigbuild --locked --profile dist -p html-to-markdown-converter-ffi -p html-to-markdown-converter-jni --target "$TARGET${GLIBC:+.$GLIBC}"
+      - name: Build the library
+        if: ${{ !contains(matrix.target, 'linux') }}
+        run: cargo build --locked --profile dist -p html-to-markdown-converter-ffi -p html-to-markdown-converter-jni --target "$TARGET"
+      - name: Check that nothing of GCC's runtime is in the libraries
+        if: contains(matrix.target, 'linux')
+        run: python3 bindings/python/ci/check_wheels.py native "target/$TARGET/dist/libhtm.so" "target/$TARGET/dist/libhtmjni.so"
+      - name: Check the exports, the library's name and what it links
+        if: ${{ !contains(matrix.target, 'windows') }}
+        # The xtask itself is built for the runner, without the target's flags.
+        env:
+          RUSTFLAGS: ""
+        run: cargo xtask ffi exports "target/$TARGET/dist"
+      - name: Check the exports, and that the library needs no C++ runtime (MSVC)
+        if: contains(matrix.target, 'windows')
+        shell: pwsh
+        env:
+          RUSTFLAGS: ""
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments "-arch=x64 -host_arch=x64"
+          cargo xtask ffi exports "target/$env:TARGET/dist"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($dll in "htm.dll", "htmjni.dll") {
+            $dependents = dumpbin /dependents "target/$env:TARGET/dist/$dll" | Out-String
+            Write-Output $dependents
+            # The C runtime is linked dynamically, as in the Python and Node.js packages: the
+            # library needs VCRUNTIME140.dll from the Visual C++ Redistributable, and no C++
+            # runtime.
+            if ($dependents -match '(?i)msvcp') { Write-Error "$dll needs the C++ runtime"; exit 1 }
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: libhtm-${{ matrix.target }}
+          path: |
+            crates/ffi/include/htm.h
+            target/${{ matrix.target }}/dist/libhtm.so
+            target/${{ matrix.target }}/dist/libhtm.dylib
+            target/${{ matrix.target }}/dist/libhtm.a
+            target/${{ matrix.target }}/dist/htm.dll
+            target/${{ matrix.target }}/dist/htm.dll.lib
+            target/${{ matrix.target }}/dist/htm.lib
+            target/${{ matrix.target }}/dist/htm.pdb
+            target/${{ matrix.target }}/dist/libhtmjni.so
+            target/${{ matrix.target }}/dist/libhtmjni.dylib
+            target/${{ matrix.target }}/dist/htmjni.dll
+          if-no-files-found: error
+          retention-days: 7
+
+  # The Go package against the C library of each platform, as uploaded by ffi-artifacts: without
+  # cgo, which is how it is meant to be used, and with cgo where a C compiler is at hand (with the
+  # race detector, except on musl); also with the newest Go; then a program against the module as
+  # published (go-dist), without HTM_LIBRARY_PATH. Linux musl runs in Go's Alpine image; Intel
+  # macOS runs the x64 toolchain on Apple silicon.
+  go:
+    name: Go package ${{ matrix.target }}
+    needs: [ffi-artifacts, go-dist]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, lib: libhtm.so, cgo: true, lint: true }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, lib: libhtm.so, cgo: true }
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, lib: libhtm.so, alpine: true }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, lib: libhtm.so, alpine: true }
+          - { target: x86_64-apple-darwin, runner: macos-26, lib: libhtm.dylib, arch: x64 }
+          - { target: aarch64-apple-darwin, runner: macos-26, lib: libhtm.dylib, arch: arm64, cgo: true }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025, lib: htm.dll, arch: x64 }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm, lib: htm.dll, arch: arm64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/go
+    env:
+      TARGET: ${{ matrix.target }}
+      LIB: ${{ matrix.lib }}
+      HTM_LIBRARY_PATH: ${{ github.workspace }}/lib/target/${{ matrix.target }}/dist/${{ matrix.lib }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libhtm-${{ matrix.target }}
+          path: lib
+      - name: Turn on Microsoft Defender's real-time scanning (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE/.github/scripts/turn-on-defender.ps1"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: ${{ !matrix.alpine }}
+        with:
+          go-version: "1.26.x"
+          architecture: ${{ matrix.arch }}
+          cache: false
+      - name: Test and vet, without cgo
+        if: ${{ !matrix.alpine }}
+        run: |
+          CGO_ENABLED=0 go test -count=1 ./...
+          CGO_ENABLED=0 go vet ./...
+      - name: Test with cgo and the race detector
+        if: ${{ matrix.cgo }}
+        run: CGO_ENABLED=1 go test -count=1 -race ./...
+      - name: Lint and check for known vulnerabilities
+        if: ${{ matrix.lint }}
+        run: |
+          go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+          go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: ${{ !matrix.alpine }}
+        with:
+          go-version: stable
+          architecture: ${{ matrix.arch }}
+          cache: false
+      - name: Test with the newest Go, without cgo
+        if: ${{ !matrix.alpine }}
+        run: CGO_ENABLED=0 go test -count=1 ./...
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: go-module
+          path: go-module
+      - name: Run a program against the module as published, with its embedded library
+        if: ${{ !matrix.alpine }}
+        run: sh ci/check_dist.sh ../../go-module
+      # A program built without cgo starts on musl only with glibc's loader, which gcompat
+      # provides (as the README says).
+      - name: Test in Go's Alpine image, with cgo, and without it on gcompat
+        if: ${{ matrix.alpine }}
+        run: |
+          image=golang:1.26-alpine@sha256:7092ef53ed1c692a612acc4547cd4f7779deff8936f5e12bd0da12e61fc06b95
+          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work/bindings/go \
+            --env "HTM_LIBRARY_PATH=/work/lib/target/$TARGET/dist/$LIB" "$image" sh -euc '
+              CGO_ENABLED=0 go vet ./...
+              apk add --no-cache gcc musl-dev
+              CGO_ENABLED=1 go test -count=1 ./...
+              apk add --no-cache gcompat
+              CGO_ENABLED=0 go test -count=1 ./...
+              sh ci/check_dist.sh /work/go-module'
+
+  # The Go module as published: the package with every platform's C library embedded
+  # (ci/dist.go), uploaded for the go job to run a program against.
+  go-dist:
+    name: Go module as published
+    needs: ffi-artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: bindings/go
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: libhtm-*
+          merge-multiple: true
+          path: lib
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.x"
+          cache: false
+      - name: Write the module with every platform's library
+        run: go run ci/dist.go -libs ../../lib -out ../../go-module
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: go-module
+          path: go-module
+          if-no-files-found: error
+          retention-days: 7
+
+  # The .NET package as published: packed with every platform's C library (ci/pack.sh), and
+  # uploaded for the dotnet job to install.
+  dotnet-pack:
+    name: .NET package as published
+    needs: ffi-artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: bindings/dotnet
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: libhtm-*
+          merge-multiple: true
+          path: lib
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: Pack the package with every platform's library
+        run: sh ci/pack.sh ../../lib ../../dotnet-package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dotnet-package
+          path: dotnet-package/*.nupkg
+          if-no-files-found: error
+          retention-days: 7
+
+  # The .NET package against the C library of each platform, as uploaded by ffi-artifacts: the
+  # tests, then a program that installs the package as published (dotnet-pack) from a local feed
+  # (ci/check_package.sh). Linux musl runs in the .NET SDK's Alpine image; Intel macOS runs the
+  # x64 SDK on Apple silicon.
+  dotnet:
+    name: .NET package ${{ matrix.rid }}
+    needs: [ffi-artifacts, dotnet-pack]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: linux-x64, target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, lib: libhtm.so }
+          - { rid: linux-arm64, target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, lib: libhtm.so }
+          - { rid: linux-musl-x64, target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, lib: libhtm.so, alpine: true }
+          - { rid: linux-musl-arm64, target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, lib: libhtm.so, alpine: true }
+          - { rid: osx-x64, target: x86_64-apple-darwin, runner: macos-26, lib: libhtm.dylib, arch: x64 }
+          - { rid: osx-arm64, target: aarch64-apple-darwin, runner: macos-26, lib: libhtm.dylib, arch: arm64 }
+          - { rid: win-x64, target: x86_64-pc-windows-msvc, runner: windows-2025, lib: htm.dll, arch: x64 }
+          - { rid: win-arm64, target: aarch64-pc-windows-msvc, runner: windows-11-arm, lib: htm.dll, arch: arm64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/dotnet
+    env:
+      RID: ${{ matrix.rid }}
+      TARGET: ${{ matrix.target }}
+      LIB: ${{ matrix.lib }}
+      HTM_LIBRARY_PATH: ${{ github.workspace }}/lib/target/${{ matrix.target }}/dist/${{ matrix.lib }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libhtm-${{ matrix.target }}
+          path: lib
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dotnet-package
+          path: dotnet-package
+      - name: Turn on Microsoft Defender's real-time scanning (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE/.github/scripts/turn-on-defender.ps1"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        if: ${{ !matrix.alpine }}
+        with:
+          dotnet-version: "10.0.x"
+          architecture: ${{ matrix.arch }}
+      - name: Test, and install the package
+        if: ${{ !matrix.alpine }}
+        run: sh ci/check_package.sh "$RID" "../../lib/target/$TARGET/dist/$LIB" ../../dotnet-package
+      - name: Test, and install the package in the .NET SDK's Alpine image
+        if: ${{ matrix.alpine }}
+        run: |
+          image=mcr.microsoft.com/dotnet/sdk:10.0-alpine@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e
+          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work/bindings/dotnet \
+            --env "HTM_LIBRARY_PATH=/work/lib/target/$TARGET/dist/$LIB" \
+            --env DOTNET_CLI_TELEMETRY_OPTOUT=1 --env DOTNET_NOLOGO=1 "$image" \
+            sh ci/check_package.sh "$RID" "../../lib/target/$TARGET/dist/$LIB" ../../dotnet-package
+
+  # The Java package against its native library (htmjni) for each platform, as uploaded by
+  # ffi-artifacts, on the oldest supported JDK (17; 21 on Alpine Arm64, the first there) and the
+  # newest LTS: the tests, then the JAR as published (java-dist) installed into a new local
+  # repository and used by a program without the library-path property (ci/check_package.sh).
+  # Also JDK 21 and the newest release once. Temurin's JDKs, but Microsoft's on Windows Arm64,
+  # where Temurin has only JDK 21; Linux musl runs in Temurin's Alpine images.
+  java:
+    name: Java package ${{ matrix.platform.folder }} on JDK ${{ matrix.jdk }}
+    needs: [ffi-artifacts, java-dist]
+    strategy:
+      fail-fast: false
+      matrix:
+        jdk: [oldest, newest]
+        platform:
+          - { folder: linux-x86_64, target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, lib: libhtmjni.so, more: true }
+          - { folder: linux-aarch64, target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, lib: libhtmjni.so }
+          - { folder: linux-musl-x86_64, target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, lib: libhtmjni.so, alpine: true }
+          - { folder: linux-musl-aarch64, target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, lib: libhtmjni.so, alpine: true, oldest: "21" }
+          - { folder: macos-x86_64, target: x86_64-apple-darwin, runner: macos-26-intel, lib: libhtmjni.dylib }
+          - { folder: macos-aarch64, target: aarch64-apple-darwin, runner: macos-26, lib: libhtmjni.dylib }
+          - { folder: windows-x86_64, target: x86_64-pc-windows-msvc, runner: windows-2025, lib: htmjni.dll }
+          - { folder: windows-aarch64, target: aarch64-pc-windows-msvc, runner: windows-11-arm, lib: htmjni.dll, jdks: microsoft }
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/java
+    env:
+      FOLDER: ${{ matrix.platform.folder }}
+      TARGET: ${{ matrix.platform.target }}
+      LIB: ${{ matrix.platform.lib }}
+      LIBRARY: ${{ github.workspace }}/lib/target/${{ matrix.platform.target }}/dist/${{ matrix.platform.lib }}
+      JDK: ${{ matrix.jdk == 'newest' && '25' || matrix.platform.oldest || '17' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libhtm-${{ matrix.platform.target }}
+          path: lib
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: java-package
+          path: java-package
+      - name: Turn on Microsoft Defender's real-time scanning (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE/.github/scripts/turn-on-defender.ps1"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: ${{ !matrix.platform.alpine }}
+        with:
+          distribution: ${{ matrix.platform.jdks || 'temurin' }}
+          java-version: ${{ env.JDK }}
+      - name: Test, install and use the package
+        if: ${{ !matrix.platform.alpine }}
+        run: sh ci/check_package.sh "$FOLDER" "$LIBRARY" ../../java-package
+      - name: Test, install and use the package in Temurin's Alpine image
+        if: ${{ matrix.platform.alpine }}
+        run: |
+          case "$JDK" in
+            17) image=eclipse-temurin:17-jdk-alpine@sha256:c4ca466f9ff25bdb4d28ff87199655c027d37b00226469e61d53f5fa11aae873 ;;
+            21) image=eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 ;;
+            25) image=eclipse-temurin:25-jdk-alpine@sha256:22edbb1021420ae6e248519d1af07577742314d67d4c60fcbb2e285b7e47fa78 ;;
+          esac
+          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work/bindings/java "$image" \
+            sh ci/check_package.sh "$FOLDER" "/work/lib/target/$TARGET/dist/$LIB" /work/java-package
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: ${{ matrix.platform.more && matrix.jdk == 'newest' }}
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            27
+      - name: Test on JDK 21 and the newest release
+        if: ${{ matrix.platform.more && matrix.jdk == 'newest' }}
+        env:
+          HTM_JNI_LIBRARY_PATH: ${{ env.LIBRARY }}
+        run: |
+          JAVA_HOME=$JAVA_HOME_21_X64 ./mvnw -B verify
+          ./mvnw -B verify
+
+  # The Java package as published: the JAR with every platform's native library and its hash,
+  # with the sources and documentation JARs and the POM, uploaded for the java job to install,
+  # and for publishing.
+  java-dist:
+    name: Java package as published
+    needs: ffi-artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: bindings/java
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: libhtm-*
+          merge-multiple: true
+          path: lib
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Pack the JAR with every platform's library
+        run: |
+          for entry in \
+              linux-x86_64:x86_64-unknown-linux-gnu:libhtmjni.so \
+              linux-aarch64:aarch64-unknown-linux-gnu:libhtmjni.so \
+              linux-musl-x86_64:x86_64-unknown-linux-musl:libhtmjni.so \
+              linux-musl-aarch64:aarch64-unknown-linux-musl:libhtmjni.so \
+              macos-x86_64:x86_64-apple-darwin:libhtmjni.dylib \
+              macos-aarch64:aarch64-apple-darwin:libhtmjni.dylib \
+              windows-x86_64:x86_64-pc-windows-msvc:htmjni.dll \
+              windows-aarch64:aarch64-pc-windows-msvc:htmjni.dll
+          do
+            folder=${entry%%:*}; rest=${entry#*:}; target=${rest%%:*}; file=${rest#*:}
+            mkdir -p "native/$folder"
+            cp "../../lib/target/$target/dist/$file" "native/$folder/"
+          done
+          sh ci/hash_natives.sh native
+          ./mvnw -B package -DskipTests
+          # The Javadoc JAR holds only its README (src/javadoc-jar), nothing under other licences.
+          test "$(unzip -Z1 target/html-to-markdown-converter-0.1.0-javadoc.jar | sort | tr '\n' ' ')" = "META-INF/ META-INF/MANIFEST.MF README.md "
+          # The sources JAR holds sources, not the native libraries.
+          sources=$(jar tf target/html-to-markdown-converter-0.1.0-sources.jar)
+          if printf '%s\n' "$sources" | grep native/; then
+            echo "the sources JAR holds native files"
+            exit 1
+          fi
+          mkdir -p ../../java-package
+          cp target/*.jar pom.xml ../../java-package/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: java-package
+          path: java-package
+          if-no-files-found: error
+          retention-days: 7
+
+  # The Ruby gem against the C library of each platform, as uploaded by ffi-artifacts, on the
+  # oldest supported Ruby (3.3; 3.4 on Windows Arm64, the first there) and the newest: the tests,
+  # then the platform gem built, installed and used without HTM_LIBRARY_PATH (ci/check_gem.sh).
+  # Linux musl runs in Ruby's Alpine images. The newest Ruby's rows upload the gems as published.
+  ruby:
+    name: Ruby gem ${{ matrix.platform.gem }} on Ruby ${{ matrix.ruby }}
+    needs: ffi-artifacts
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: [oldest, newest]
+        platform:
+          - { gem: x86_64-linux-gnu, target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, lib: libhtm.so, source: true }
+          - { gem: aarch64-linux-gnu, target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, lib: libhtm.so }
+          - { gem: x86_64-linux-musl, target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, lib: libhtm.so, alpine: true }
+          - { gem: aarch64-linux-musl, target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, lib: libhtm.so, alpine: true }
+          - { gem: x86_64-darwin, target: x86_64-apple-darwin, runner: macos-26-intel, lib: libhtm.dylib }
+          - { gem: arm64-darwin, target: aarch64-apple-darwin, runner: macos-26, lib: libhtm.dylib }
+          - { gem: x64-mingw-ucrt, target: x86_64-pc-windows-msvc, runner: windows-2025, lib: htm.dll }
+          - { gem: aarch64-mingw-ucrt, target: aarch64-pc-windows-msvc, runner: windows-11-arm, lib: htm.dll, oldest: "3.4" }
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/ruby
+    env:
+      GEM_PLATFORM: ${{ matrix.platform.gem }}
+      LIBRARY: ${{ github.workspace }}/lib/target/${{ matrix.platform.target }}/dist/${{ matrix.platform.lib }}
+      RUBY_VERSION: ${{ matrix.ruby == 'newest' && '4.0' || matrix.platform.oldest || '3.3' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libhtm-${{ matrix.platform.target }}
+          path: lib
+      - name: Turn on Microsoft Defender's real-time scanning (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE/.github/scripts/turn-on-defender.ps1"
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        if: ${{ !matrix.platform.alpine }}
+        with:
+          ruby-version: ${{ env.RUBY_VERSION }}
+      - name: Test, build, install and use the gem
+        if: ${{ !matrix.platform.alpine }}
+        run: sh ci/check_gem.sh "$GEM_PLATFORM" "$LIBRARY"
+      - name: Test, build, install and use the gem in Ruby's Alpine image
+        if: ${{ matrix.platform.alpine }}
+        run: |
+          case "$RUBY_VERSION" in
+            3.3) image=ruby:3.3-alpine@sha256:0de7723f84a4dbb502c197e3aa48da12f26b5e292e1fe39be84f83d37c9506d8 ;;
+            4.0) image=ruby:4.0-alpine@sha256:5c1b8955c72cd09f8431591f679368b86c6a9104ba262ea8cefe1ac575d28601 ;;
+          esac
+          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work/bindings/ruby "$image" \
+            sh ci/check_gem.sh "$GEM_PLATFORM" "/work/lib/target/$TARGET/dist/libhtm.so"
+        env:
+          TARGET: ${{ matrix.platform.target }}
+      - name: Build the gem without a library, for other platforms
+        if: ${{ matrix.ruby == 'newest' && matrix.platform.source }}
+        run: gem build html-to-markdown-converter.gemspec && mv html-to-markdown-converter-*.gem pkg/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ matrix.ruby == 'newest' }}
+        with:
+          name: ruby-gem-${{ matrix.platform.gem }}
+          path: bindings/ruby/pkg/*.gem
+          if-no-files-found: error
+          retention-days: 7
+
+  # The PHP package as published (Packagist serves a tagged git tree): the package with every
+  # platform's C library (ci/dist.php), uploaded for the php job to install.
+  php-dist:
+    name: PHP package as published
+    needs: ffi-artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: bindings/php
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: libhtm-*
+          merge-multiple: true
+          path: lib
+      # A commit of setup-php's main branch: its latest release (2.40.0) installs PHP 8.6 as a
+      # development build. Move to the first release after it.
+      - uses: shivammathur/setup-php@5ce7e2e576dd15b63ab967b972e95cf477a3a6a0 # main of 2026-12-07
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: none
+      - name: Write the package with every platform's library
+        run: php ci/dist.php ../../lib ../../php-package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: php-package
+          path: php-package
+          if-no-files-found: error
+          retention-days: 7
+
+  # The PHP package against the C library of each platform, as uploaded by ffi-artifacts, on the
+  # oldest supported PHP (8.3) and the newest: the tests, then a program that installs the package
+  # as published (php-dist) with Composer, without HTM_LIBRARY_PATH (ci/check_dist.sh). Linux musl
+  # runs in PHP's Alpine images, with FFI installed as the README says. Intel macOS uses the
+  # runner's own PHP (Homebrew's), as setup-php has no ready-built PHP for it. Static analysis and
+  # the code style run once.
+  php:
+    name: PHP package ${{ matrix.platform.target }} on PHP ${{ matrix.php }}
+    needs: [ffi-artifacts, php-dist]
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [oldest, newest]
+        platform:
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-24.04, lib: libhtm.so, lint: true }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-24.04-arm, lib: libhtm.so }
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04, lib: libhtm.so, alpine: true }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm, lib: libhtm.so, alpine: true }
+          - { target: aarch64-apple-darwin, runner: macos-26, lib: libhtm.dylib }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025, lib: htm.dll }
+        include:
+          - php: pre-installed
+            platform: { target: x86_64-apple-darwin, runner: macos-26-intel, lib: libhtm.dylib }
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/php
+    env:
+      TARGET: ${{ matrix.platform.target }}
+      LIB: ${{ matrix.platform.lib }}
+      HTM_LIBRARY_PATH: ${{ github.workspace }}/lib/target/${{ matrix.platform.target }}/dist/${{ matrix.platform.lib }}
+      PHP_VERSION: ${{ matrix.php == 'newest' && '8.6' || matrix.php == 'oldest' && '8.3' || matrix.php }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libhtm-${{ matrix.platform.target }}
+          path: lib
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: php-package
+          path: php-package
+      - name: Turn on Microsoft Defender's real-time scanning (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE/.github/scripts/turn-on-defender.ps1"
+      # On Alpine rows, this PHP only installs the development tools for the container.
+      - uses: shivammathur/setup-php@5ce7e2e576dd15b63ab967b972e95cf477a3a6a0 # main of 2026-12-07
+        with:
+          php-version: ${{ matrix.platform.alpine && '8.3' || env.PHP_VERSION }}
+          extensions: ffi
+          coverage: none
+          tools: composer
+      - name: Install the development tools
+        run: composer install --no-interaction --no-progress
+      - name: Test
+        if: ${{ !matrix.platform.alpine }}
+        run: vendor/bin/phpunit
+      - name: Check the types and the code style
+        if: ${{ matrix.platform.lint && matrix.php == 'newest' }}
+        run: |
+          vendor/bin/phpstan analyse --no-progress
+          vendor/bin/php-cs-fixer check
+          composer validate --strict
+      - name: Install and use the package as published
+        if: ${{ !matrix.platform.alpine }}
+        run: sh ci/check_dist.sh ../../php-package
+      - name: Test, and install and use the package as published, in PHP's Alpine image
+        if: ${{ matrix.platform.alpine }}
+        run: |
+          case "$PHP_VERSION" in
+            8.3) image=php:8.3-cli-alpine@sha256:c3d0127b2eca76fbbab1ea15f4832b4981a22826f5cccfe0cdc350a4fea02118 ;;
+            8.6) image=php:8.6-cli-alpine@sha256:ca671116dd094a156512b434feecf5b5c36864b06813135e356d3259fd453b19 ;;
+          esac
+          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --volume "$(command -v composer):/usr/local/bin/composer.phar:ro" \
+            --workdir /work/bindings/php --env "HTM_LIBRARY_PATH=/work/lib/target/$TARGET/dist/$LIB" \
+            --env "COMPOSER_COMMAND=php /usr/local/bin/composer.phar" "$image" sh -euc '
+              apk add --no-cache $PHPIZE_DEPS libffi-dev oniguruma-dev
+              docker-php-ext-install ffi
+              # PHPUnit needs mbstring, which the PHP 8.6 images are built without.
+              php -m | grep -qix mbstring || docker-php-ext-install mbstring
+              vendor/bin/phpunit
+              sh ci/check_dist.sh /work/php-package'

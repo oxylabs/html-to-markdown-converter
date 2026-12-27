@@ -1,0 +1,26 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "access_denied_text",
+        "detail": "text contains \"request blocked\""
+      },
+      {
+        "code": "access_denied_text",
+        "detail": "text contains \"blocked by network security\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "61"
+      }
+    ],
+    "verdict": "access_denied",
+    "visible_text_chars": 61
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "signals": {
+    "verdict": "js_shell",
+    "refetch": true,
+    "visible_text_chars": 85,
+    "reasons": [
+      {
+        "code": "js_shell_container",
+        "detail": "the element with the id \"__next\" is empty"
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "85"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    }
+  ]
+}

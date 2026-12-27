@@ -1,0 +1,24 @@
+{
+  "id": "element-shown-by-media-query-kept",
+  "description": "An element the stylesheet hides only on some screens stays in llm mode: a media query shows it on others",
+  "tags": [
+    "llm-extraction"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "metadata_header": false
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md"
+    },
+    "llm": {
+      "markdown": "expected.llm.md"
+    }
+  }
+}

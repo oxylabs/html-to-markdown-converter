@@ -1,0 +1,25 @@
+{
+  "signals": {
+    "refetch": true,
+    "reasons": [
+      {
+        "code": "challenge_source",
+        "detail": "a script or frame source contains \"challenge\""
+      },
+      {
+        "code": "visible_text_chars",
+        "detail": "0"
+      }
+    ],
+    "verdict": "challenge",
+    "visible_text_chars": 0
+  },
+  "warnings": [
+    {
+      "code": "content_unusable"
+    },
+    {
+      "code": "relative_urls_unresolved"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "open_graph": {
+      "article:published_time": [
+        "2026-01-02"
+      ],
+      "book:isbn": [
+        "123"
+      ],
+      "music:duration": [
+        "60"
+      ],
+      "og:type": [
+        "article"
+      ],
+      "profile:username": [
+        "me"
+      ],
+      "video:duration": [
+        "90"
+      ]
+    }
+  }
+}

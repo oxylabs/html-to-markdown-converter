@@ -1,0 +1,21 @@
+[package]
+name = "html-to-markdown-converter-jni"
+description = "The Java package's native library, htmjni: the C library's functions as Java native methods."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "htmjni"
+crate-type = ["cdylib"]
+doctest = false
+doc = false
+
+[dependencies]
+html-to-markdown-converter-ffi-core = { path = "../ffi-core" }
+jni-sys = "0.4.1"
+
+[lints]
+workspace = true

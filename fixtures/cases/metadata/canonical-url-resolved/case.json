@@ -1,0 +1,26 @@
+{
+  "id": "canonical-url-resolved",
+  "description": "The first link whose rel holds canonical, in any case and among other words, is resolved against the page URL",
+  "tags": [
+    "metadata"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://example.com/news/item"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}

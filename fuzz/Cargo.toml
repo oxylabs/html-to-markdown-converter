@@ -1,0 +1,52 @@
+[package]
+name = "html-to-markdown-converter-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Fuzz targets for the converter (cargo-fuzz, nightly; development only, not published)."
+
+[package.metadata]
+cargo-fuzz = true
+
+# Its own workspace: fuzzing needs a nightly toolchain.
+[workspace]
+
+[dependencies]
+arbitrary = { version = "1.4.2", features = ["derive"] }
+html-to-markdown-converter = { path = "../crates/core" }
+libfuzzer-sys = "0.4.10"
+
+[[bin]]
+name = "convert_bytes_full"
+path = "fuzz_targets/convert_bytes_full.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "convert_bytes_llm"
+path = "fuzz_targets/convert_bytes_llm.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "convert_with_options"
+path = "fuzz_targets/convert_with_options.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "structured_html"
+path = "fuzz_targets/structured_html.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode"
+path = "fuzz_targets/decode.rs"
+test = false
+doc = false
+bench = false

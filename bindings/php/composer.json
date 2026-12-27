@@ -1,0 +1,43 @@
+{
+    "name": "oxylabs/html-to-markdown-converter",
+    "description": "Convert HTML to Markdown: llm mode keeps the main content for language models, full mode keeps the whole page.",
+    "type": "library",
+    "keywords": ["html", "markdown", "llm", "rag", "converter", "scraping"],
+    "license": ["MIT", "Apache-2.0"],
+    "authors": [
+        {
+            "name": "Oxylabs"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-ffi": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Oxylabs\\HtmlToMarkdown\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Oxylabs\\HtmlToMarkdown\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "cs": "php-cs-fixer check --diff"
+    }
+}

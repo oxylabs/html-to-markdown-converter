@@ -1,0 +1,11 @@
+{
+  "warnings": [
+    {
+      "code": "content_unusable"
+    },
+    {
+      "code": "relative_urls_unresolved",
+      "count": 1
+    }
+  ]
+}

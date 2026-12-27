@@ -1,0 +1,26 @@
+{
+  "id": "unusable-image-sources",
+  "description": "An image whose source is not a usable URL (a scheme other than http(s), a fragment-only reference, or one that does not parse) becomes its alt text",
+  "tags": [
+    "images"
+  ],
+  "input": "input.html",
+  "input_kind": "text",
+  "options": {
+    "url": "https://ex.com/a/page"
+  },
+  "modes": [
+    "full",
+    "llm"
+  ],
+  "expect": {
+    "full": {
+      "markdown": "expected.full.md",
+      "result": "expected.full.json"
+    },
+    "llm": {
+      "markdown": "expected.llm.md",
+      "result": "expected.llm.json"
+    }
+  }
+}
