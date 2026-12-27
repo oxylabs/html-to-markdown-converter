@@ -141,16 +141,16 @@ The key comes from `OXYLABS_WEB_API_KEY`, in the environment or a `.env` file in
 
 That gives you the command line tool and the MCP server. You need [Rust](https://rustup.rs) 1.95 or later. [Guide](docs/cli.md)
 
-| Language | Version | Package | Guide |
-|---|---|---|---|
-| Python | 3.10+ | Coming soon | [Python guide](bindings/python/README.md) |
-| Node.js | 22+ | Coming soon | [Node.js guide](bindings/node/README.md) |
-| Rust | 1.95+ | Coming soon | [Rust guide](crates/core/README.md) |
-| Go | 1.26+ | Coming soon | [Go guide](bindings/go/README.md) |
-| .NET | 10+ | Coming soon | [.NET guide](bindings/dotnet/README.md) |
-| Java | 17+ | Coming soon | [Java guide](bindings/java/README.md) |
-| Ruby | 3.3+ | Coming soon | [Ruby guide](bindings/ruby/README.md) |
-| PHP | 8.3+, with the FFI extension | Coming soon | [PHP guide](bindings/php/README.md) |
+| Language | Version | Guide |
+|---|---|---|
+| Python | 3.10+ | [Python guide](bindings/python/README.md) |
+| Node.js | 22+ | [Node.js guide](bindings/node/README.md) |
+| Rust | 1.95+ | [Rust guide](crates/core/README.md) |
+| Go | 1.26+ | [Go guide](bindings/go/README.md) |
+| .NET | 10+ | [.NET guide](bindings/dotnet/README.md) |
+| Java | 17+ | [Java guide](bindings/java/README.md) |
+| Ruby | 3.3+ | [Ruby guide](bindings/ruby/README.md) |
+| PHP | 8.3+, with the FFI extension | [PHP guide](bindings/php/README.md) |
 
 The examples below show how each package is used.
 
