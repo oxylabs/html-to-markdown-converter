@@ -137,77 +137,22 @@ The key comes from `OXYLABS_WEB_API_KEY`, in the environment or a `.env` file in
 ### Install
 
 > [!NOTE]
-> The packages are not on the public registries yet. Until they are, build the `htm` command from source with Rust: `cargo install --git https://github.com/oxylabs/html-to-markdown-converter html-to-markdown-converter --features cli --locked`
+> The packages are coming soon. For now, please build the `htm` command from source with Rust: `cargo install --git https://github.com/oxylabs/html-to-markdown-converter html-to-markdown-converter --features cli --locked`
 
-The packages for every language but Rust come prebuilt for Linux, macOS and Windows, on x86-64 and ARM64 (PHP on Windows: x86-64 only). The `htm` command and the MCP server come with the Python, Node.js and Rust packages.
+That gives you the command line tool and the MCP server. You need [Rust](https://rustup.rs) 1.95 or later. [Guide](docs/cli.md)
 
-**Python 3.10+:** the library, with the `htm` command and the MCP server. [Guide](bindings/python/README.md)
+| Language | Version | Package | Guide |
+|---|---|---|---|
+| Python | 3.10+ | Coming soon | [Python guide](bindings/python/README.md) |
+| Node.js | 22+ | Coming soon | [Node.js guide](bindings/node/README.md) |
+| Rust | 1.95+ | Coming soon | [Rust guide](crates/core/README.md) |
+| Go | 1.26+ | Coming soon | [Go guide](bindings/go/README.md) |
+| .NET | 10+ | Coming soon | [.NET guide](bindings/dotnet/README.md) |
+| Java | 17+ | Coming soon | [Java guide](bindings/java/README.md) |
+| Ruby | 3.3+ | Coming soon | [Ruby guide](bindings/ruby/README.md) |
+| PHP | 8.3+, with the FFI extension | Coming soon | [PHP guide](bindings/php/README.md) |
 
-```sh
-pip install html-to-markdown-converter
-# or
-uv add html-to-markdown-converter
-```
-
-**Node.js 22+:** the library, with the `htm` command and the MCP server. [Guide](bindings/node/README.md)
-
-```sh
-npm install html-to-markdown-converter
-```
-
-**Rust 1.95+:** the crate, with optional fetching and command line. [Guide](crates/core/README.md)
-
-```sh
-cargo add html-to-markdown-converter
-# with fetching:
-cargo add html-to-markdown-converter --features fetch
-```
-
-**Go 1.26+:** the module, with no cgo or C compiler needed ([except on Alpine](bindings/go/README.md#platform-notes)). [Guide](bindings/go/README.md)
-
-```sh
-go get github.com/oxylabs/html-to-markdown-converter-go
-```
-
-**.NET 10+:** the NuGet package. [Guide](bindings/dotnet/README.md)
-
-```sh
-dotnet add package Oxylabs.HtmlToMarkdownConverter
-```
-
-**Java 17+:** the Maven Central package. For Gradle, use `com.oxylabs:html-to-markdown-converter:0.1.0`. [Guide](bindings/java/README.md)
-
-```xml
-<dependency>
-    <groupId>com.oxylabs</groupId>
-    <artifactId>html-to-markdown-converter</artifactId>
-    <version>0.1.0</version>
-</dependency>
-```
-
-**Ruby 3.3+:** the gem. [Guide](bindings/ruby/README.md)
-
-```sh
-gem install html-to-markdown-converter
-```
-
-**PHP 8.3+:** the Composer package, which needs PHP's FFI extension. [Guide](bindings/php/README.md)
-
-```sh
-composer require oxylabs/html-to-markdown-converter
-```
-
-**Command line:** the `htm` command and the MCP server, installed globally. [Guide](docs/cli.md)
-
-```sh
-pipx install html-to-markdown-converter
-# or
-uv tool install html-to-markdown-converter
-# or
-npm install -g html-to-markdown-converter
-# or
-cargo install html-to-markdown-converter --features cli
-```
+The examples below show how each package is used.
 
 ### Python
 
@@ -408,8 +353,8 @@ Claude Desktop, Cursor and other `mcpServers` clients:
 {
   "mcpServers": {
     "html-to-markdown": {
-      "command": "uvx",
-      "args": ["html-to-markdown-converter", "mcp"],
+      "command": "htm",
+      "args": ["mcp"],
       "env": {
         "OXYLABS_WEB_API_KEY": "your key"
       }
@@ -418,7 +363,7 @@ Claude Desktop, Cursor and other `mcpServers` clients:
 }
 ```
 
-To run the server without installing anything first, use `uvx html-to-markdown-converter mcp` or `npx -y html-to-markdown-converter mcp`. The key is needed only for `url`. The [MCP guide](docs/mcp.md) covers each client, file access and using it with the [Oxylabs Web API MCP server](https://github.com/oxylabs/web-api-mcp).
+If the client can't find `htm`, use its full path (run `which htm` to see it). The key is needed only for `url`. The [MCP guide](docs/mcp.md) covers each client, file access and using it with the [Oxylabs Web API MCP server](https://github.com/oxylabs/web-api-mcp).
 
 ## Request parameters
 
