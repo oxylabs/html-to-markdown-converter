@@ -9,17 +9,17 @@
 </p>
 
 <p align="left">
-  <a href="bindings/python/README.md"><img src="https://img.shields.io/badge/Python-3.10%2B-007ec6" alt="Python 3.10+"></a>
-  <a href="bindings/node/README.md"><img src="https://img.shields.io/badge/Node.js-22%2B-007ec6" alt="Node.js 22+"></a>
-  <a href="crates/core/README.md"><img src="https://img.shields.io/badge/Rust-1.95%2B-007ec6" alt="Rust 1.95+"></a>
-  <a href="bindings/go/README.md"><img src="https://img.shields.io/badge/Go-1.26%2B-007ec6" alt="Go 1.26+"></a>
-  <a href="bindings/dotnet/README.md"><img src="https://img.shields.io/badge/.NET-10%2B-007ec6" alt=".NET 10+"></a>
-  <a href="bindings/java/README.md"><img src="https://img.shields.io/badge/Java-17%2B-007ec6" alt="Java 17+"></a>
-  <a href="bindings/ruby/README.md"><img src="https://img.shields.io/badge/Ruby-3.3%2B-007ec6" alt="Ruby 3.3+"></a>
-  <a href="bindings/php/README.md"><img src="https://img.shields.io/badge/PHP-8.3%2B-007ec6" alt="PHP 8.3+"></a>
-  <a href="docs/mcp.md"><img src="https://img.shields.io/badge/MCP-server-007ec6" alt="MCP server"></a>
-  <a href="docs/cli.md"><img src="https://img.shields.io/badge/CLI-htm-007ec6" alt="Command line"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-007ec6" alt="License: MIT or Apache-2.0"></a>
+  <a href="bindings/python/README.md"><img src="docs/badges/python.svg" alt="Python 3.10+"></a>
+  <a href="bindings/node/README.md"><img src="docs/badges/nodejs.svg" alt="Node.js 22+"></a>
+  <a href="crates/core/README.md"><img src="docs/badges/rust.svg" alt="Rust 1.95+"></a>
+  <a href="bindings/go/README.md"><img src="docs/badges/go.svg" alt="Go 1.26+"></a>
+  <a href="bindings/dotnet/README.md"><img src="docs/badges/dotnet.svg" alt=".NET 10+"></a>
+  <a href="bindings/java/README.md"><img src="docs/badges/java.svg" alt="Java 17+"></a>
+  <a href="bindings/ruby/README.md"><img src="docs/badges/ruby.svg" alt="Ruby 3.3+"></a>
+  <a href="bindings/php/README.md"><img src="docs/badges/php.svg" alt="PHP 8.3+"></a>
+  <a href="docs/mcp.md"><img src="docs/badges/mcp-server.svg" alt="MCP server"></a>
+  <a href="docs/cli.md"><img src="docs/badges/cli.svg" alt="Command line"></a>
+  <a href="#license"><img src="docs/badges/license.svg" alt="License: MIT or Apache-2.0"></a>
 </p>
 
 # HTML to Markdown
