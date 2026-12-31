@@ -1,7 +1,7 @@
 <h1 align="center">html-to-markdown-converter for Python</h1>
 
 <p align="center">
-  <a href=""><img src="https://img.shields.io/pypi/v/html-to-markdown-converter?label=PyPI&color=007ec6" alt="PyPI"></a>
+  <a href="https://pypi.org/project/html-to-markdown-converter/"><img src="https://img.shields.io/pypi/v/html-to-markdown-converter?label=PyPI&color=007ec6" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-007ec6" alt="Python 3.10 or later">
   <img src="https://img.shields.io/badge/free--threaded-supported-007ec6" alt="Free-threaded Python supported">
   <img src="https://img.shields.io/badge/types-included-007ec6" alt="Type hints included">
@@ -100,8 +100,7 @@ Keyword-only; omit one or pass `None` for the default.
 
 The fetch options, from `refetch` down, apply only with `refetch=True` or in `convert_url`. `convert_url` takes none of the options `url`, `charset`, `http_status` and `refetch`: they come from the fetch.
 
-> [!WARNING]
-> On 6,000 real test pages, converting a page of 256 KiB or more took at most 23 times its size in memory (14 times from 1 MiB up). Raise `max_input_bytes` with care.
+> **Warning:** On 6,000 real test pages, converting a page of 256 KiB or more took at most 23 times its size in memory (14 times from 1 MiB up). Raise `max_input_bytes` with care.
 
 ### `mode`
 
@@ -187,7 +186,7 @@ The museum opens its new wing on Saturday, with three galleries of early photogr
 - `token_count` of the Markdown (an estimate, method `tokenizer`), and `truncated`
 - `source`: where the HTML came from: `kind` (`"input"` or `"oxylabs"`), `final_url`, `request_id`, `requests`
 
-`result.to_dict()` is the whole result as a `dict` for `json.dumps`: the same JSON in every language ([schema](../../schema/result.schema.json)), but for JSON-LD numbers, which Python reads as numbers: `2.50` becomes `2.5`, and an integer longer than `int()` reads (4,300 digits by default) becomes a `float`.
+`result.to_dict()` is the whole result as a `dict` for `json.dumps`: the same JSON in every language ([schema](https://github.com/oxylabs/html-to-markdown-converter/blob/main/schema/result.schema.json)), but for JSON-LD numbers, which Python reads as numbers: `2.50` becomes `2.5`, and an integer longer than `int()` reads (4,300 digits by default) becomes a `float`.
 
 ### Errors
 
@@ -207,17 +206,15 @@ For `oxylabs_api_error`, `error.status` is the HTTP status the Web API answered 
 - `verdict`: `ok`, `thin`, `empty`, `js_shell`, `challenge` (a verification page), `access_denied`, `rate_limited` or `error_page`
 - `refetch`: true for `empty`, `js_shell`, `challenge`, `access_denied` and `rate_limited`: the pages that fetching again can fix
 
-The Markdown is returned either way. All verdicts and warnings: [docs/results.md](../../docs/results.md).
+The Markdown is returned either way. All verdicts and warnings: [docs/results.md](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/results.md).
 
-> [!TIP]
-> Pass the HTTP status (`http_status`) when you have it: with 403, a page is `access_denied`, or `challenge` if it asks for a check; 429 is `rate_limited`, 404 `error_page`.
+> **Tip:** Pass the HTTP status (`http_status`) when you have it: with 403, a page is `access_denied`, or `challenge` if it asks for a check; 429 is `rate_limited`, 404 `error_page`.
 
 ## Fetching pages
 
 Fetching uses the Oxylabs Web API; each request costs credit. The key comes from `OXYLABS_WEB_API_KEY` or `oxylabs_api_key=`.
 
-> [!TIP]
-> Claim free Web API credits by [signing up](https://dashboard.oxylabs.io/).
+> **Tip:** Claim free Web API credits by [signing up](https://dashboard.oxylabs.io/).
 
 ```python
 from html_to_markdown_converter import convert, convert_url
@@ -244,7 +241,7 @@ result = convert_url("https://sandbox.oxylabs.io/products/1")
 | `HTM_OXYLABS_RATE_LIMIT` | Request cap per process, such as `100/1h` | none |
 | `HTTPS_PROXY`, `ALL_PROXY`, `HTTP_PROXY` | Proxy for the connection to the Web API, for a network without direct internet access (such as a company network): the first one set; `NO_PROXY` hosts skip it. Oxylabs still fetches the page itself | none |
 
-Read from the environment. The key and `OXYLABS_BASE_URL` can also come from the nearest `.env` file; with `oxylabs_api_key=`, `OXYLABS_BASE_URL` counts only from the environment. More in the [fetching guide](../../docs/fetch.md).
+Read from the environment. The key and `OXYLABS_BASE_URL` can also come from the nearest `.env` file; with `oxylabs_api_key=`, `OXYLABS_BASE_URL` counts only from the environment. More in the [fetching guide](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/fetch.md).
 
 ## Threads and async
 
@@ -259,17 +256,17 @@ htm page.html -o page.md                    # convert a file
 uvx html-to-markdown-converter mcp          # the MCP server, for AI agents
 ```
 
-Client setup: [MCP guide](../../docs/mcp.md).
+Client setup: [MCP guide](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/mcp.md).
 
 ## Links
 
-- [Command line](../../docs/cli.md)
-- [MCP server](../../docs/mcp.md)
-- [Fetching pages](../../docs/fetch.md)
-- [Signals and warnings](../../docs/results.md)
-- [Known limitations](../../docs/known-limitations.md)
-- [How it works](../../README.md#how-html-to-markdown-works-with-web-api)
-- [The package on PyPI]()
+- [Command line](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/cli.md)
+- [MCP server](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/mcp.md)
+- [Fetching pages](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/fetch.md)
+- [Signals and warnings](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/results.md)
+- [Known limitations](https://github.com/oxylabs/html-to-markdown-converter/blob/main/docs/known-limitations.md)
+- [How it works](https://github.com/oxylabs/html-to-markdown-converter/blob/main/README.md#how-html-to-markdown-works-with-web-api)
+- [The package on PyPI](https://pypi.org/project/html-to-markdown-converter/)
 - [Oxylabs on Discord](https://discord.gg/Pds3gBmKMH)
 
 ## License
